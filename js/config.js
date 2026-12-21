@@ -6,5 +6,5 @@ window.CONFIG = {
   // Endereço do repositório no GitHub, por exemplo: 'https://github.com/seu-usuario/ingles-essencial'.
   // Com ele preenchido, a página "Baixar" mostra o botão para baixar o site inteiro em .zip
   // e o rodapé mostra o link do código.
-  repositorio: '',
+  repositorio: 'https://github.com/leonardo-126/ingles-essencial',
 };
