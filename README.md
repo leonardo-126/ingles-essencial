@@ -5,6 +5,8 @@ modais, preposições, phrasal verbs, falsos cognatos, vocabulário por temas e 
 
 - **21 capítulos** com tabelas, regras, dicas e exemplos traduzidos.
 - **Pronúncia:** o botão 🔊 lê em voz alta cada palavra e exemplo em inglês (voz do próprio navegador).
+- **Exercícios em cada capítulo** (210 no total): múltipla escolha e completar a lacuna, com correção e explicação.
+  Acertando 7 de 10, o capítulo fica concluído.
 - **Flashcards e quiz** montados a partir do conteúdo, com progresso salvo no aparelho.
 - **Busca** em todo o guia, sem acento e sem diferenciar maiúsculas.
 - **Funciona offline:** dá para instalar como aplicativo ou baixar o site inteiro e abrir o `index.html`.
@@ -57,11 +59,28 @@ brother / sister | irmão / irmã
 - Outros blocos: `dica(...)`, `regra(...)`, `atencao(...)`, `paragrafo(...)`, `lista([...])`, `exemplos(...)`,
   `subtitulo(...)`, `tempo(...)` e `exercicio(...)`. Todos estão explicados em `js/base.js`.
 
+### Exercícios
+
+Os exercícios de cada capítulo ficam em `exercicios/`, num arquivo com o mesmo número do capítulo:
+
+```js
+exercicios('conectores', [
+  escolha("I like tea, ___ I don't like coffee.", ['but', 'so', 'because'], '**but** indica contraste.'),
+  completar('I stayed home ___ I was sick.', 'because', '**because** = porque.'),
+  completar('Is there ___ at home?', ['anyone', 'anybody'], 'Em perguntas: anyone / anybody.'),
+]);
+```
+
+- `escolha(pergunta, opções, explicação)`: a **primeira opção é a certa**. Na tela, a ordem é embaralhada.
+- `completar(pergunta, resposta, explicação)`: marque a lacuna com `___`. Para aceitar mais de uma resposta, use uma lista.
+  A correção não diferencia maiúsculas e ignora o ponto final.
+- A nota mínima para concluir o capítulo fica em `js/config.js` (`notaParaConcluir`).
+
 **Ao criar um capítulo novo:**
 
-1. Crie o arquivo em `conteudo/` (copie um parecido e mude o `id`, o `numero` e o conteúdo).
-2. Inclua o `<script>` dele no `index.html`.
-3. Inclua o caminho dele na lista `ARQUIVOS` do `sw.js`.
+1. Crie o arquivo em `conteudo/` (copie um parecido e mude o `id`, o `numero` e o conteúdo) e, se quiser, o de exercícios em `exercicios/`.
+2. Inclua o `<script>` deles no `index.html`.
+3. Inclua os caminhos na lista `ARQUIVOS` do `sw.js`.
 
 **Sempre que mudar qualquer arquivo**, aumente a `VERSAO` no `sw.js` (`v1` → `v2`…). Assim quem instalou o aplicativo recebe a atualização.
 
@@ -74,7 +93,9 @@ js/config.js          nome do site e endereço do repositório
 js/base.js            funções que montam o conteúdo (tabela, dica, regra…)
 js/app.js             navegação, páginas, busca, voz, progresso e tema
 js/praticar.js        flashcards e quiz
+js/exercicios.js      página de exercícios de cada capítulo
 conteudo/             um arquivo por capítulo
+exercicios/           os exercícios de cada capítulo
 sw.js                 guarda o site no aparelho para funcionar offline
 manifest.webmanifest  dados para instalar como aplicativo
 icons/                ícones do aplicativo

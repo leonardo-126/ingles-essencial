@@ -3,9 +3,9 @@
  *
  * IMPORTANTE: sempre que mudar qualquer arquivo do site, aumente o número da VERSAO
  * (v1 → v2 …). Assim quem já instalou recebe a versão nova.
- * Ao criar um arquivo novo em conteudo/, inclua também na lista ARQUIVOS.
+ * Ao criar um arquivo novo em conteudo/ ou exercicios/, inclua também na lista ARQUIVOS.
  */
-const VERSAO = 'ingles-essencial-v1';
+const VERSAO = 'ingles-essencial-v2';
 
 const ARQUIVOS = [
   './',
@@ -15,6 +15,7 @@ const ARQUIVOS = [
   'js/config.js',
   'js/base.js',
   'js/praticar.js',
+  'js/exercicios.js',
   'js/app.js',
   'conteudo/01-conectores.js',
   'conteudo/02-verbo-to-be.js',
@@ -37,6 +38,27 @@ const ARQUIVOS = [
   'conteudo/19-expressoes.js',
   'conteudo/20-erros-comuns.js',
   'conteudo/21-plano-de-estudo.js',
+  'exercicios/01-conectores.js',
+  'exercicios/02-verbo-to-be.js',
+  'exercicios/03-tempos-verbais.js',
+  'exercicios/04-verbos-irregulares.js',
+  'exercicios/05-modais.js',
+  'exercicios/06-condicionais.js',
+  'exercicios/07-artigos-quantificadores.js',
+  'exercicios/08-adjetivos.js',
+  'exercicios/09-preposicoes.js',
+  'exercicios/10-phrasal-verbs.js',
+  'exercicios/11-gerundio-infinitivo.js',
+  'exercicios/12-perguntas.js',
+  'exercicios/13-voz-passiva.js',
+  'exercicios/14-pronomes.js',
+  'exercicios/15-falsos-cognatos.js',
+  'exercicios/16-collocations.js',
+  'exercicios/17-vocabulario.js',
+  'exercicios/18-verbos-essenciais.js',
+  'exercicios/19-expressoes.js',
+  'exercicios/20-erros-comuns.js',
+  'exercicios/21-plano-de-estudo.js',
   'icons/favicon.svg',
   'icons/icon-192.png',
   'icons/icon-512.png',

@@ -315,6 +315,50 @@ td .en em, .exemplos .en { font-style: italic; }
 .abas a { padding: 6px 14px; border-radius: 9px; text-decoration: none; color: var(--texto); font-weight: 600; font-size: 0.9rem; }
 .abas a[aria-current='page'] { background: var(--superficie); box-shadow: var(--sombra); color: var(--destaque); }
 
+/* ===================================================================== Exercícios */
+.convite-ex { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 36px; }
+.convite-ex h3 { margin-bottom: 2px; }
+.convite-ex p { margin: 0; }
+.exercicios-lista { display: grid; gap: 14px; margin-top: 18px; }
+.questao {
+  margin: 0; padding: 16px 18px 14px; min-width: 0;
+  border: 1px solid var(--linha); border-left-width: 4px; border-radius: var(--raio);
+  background: var(--superficie); box-shadow: var(--sombra);
+}
+.questao.certa { border-left-color: var(--certo); }
+.questao.errada { border-left-color: var(--errado); }
+.questao .num {
+  float: left; margin: 2px 12px 4px 0; padding: 0;
+  display: grid; place-items: center; width: 28px; height: 28px;
+  border-radius: 8px; background: var(--superficie-2); color: var(--suave); font-weight: 800; font-size: 0.85rem;
+}
+.questao .enunciado { margin: 0; font-size: 1.05rem; line-height: 1.9; }
+.opcoes-ex { clear: both; display: grid; gap: 8px; margin-top: 12px; }
+.opcao-ex {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px; cursor: pointer;
+  border: 1px solid var(--linha); border-radius: 10px; background: var(--superficie);
+}
+.opcao-ex:hover { border-color: var(--destaque); }
+.opcao-ex input { accent-color: var(--destaque); width: 18px; height: 18px; flex: none; }
+.opcao-ex:has(input:checked) { border-color: var(--destaque); background: var(--destaque-suave); }
+.questao .opcao-ex.correta { border-color: var(--certo); background: color-mix(in srgb, var(--certo) 14%, var(--superficie)); }
+.questao .opcao-ex.marcada-errada { border-color: var(--errado); background: color-mix(in srgb, var(--errado) 14%, var(--superficie)); }
+.opcao-ex:has(input:disabled) { cursor: default; }
+.lacuna {
+  width: 8.5em; max-width: 60vw; margin: 0 4px; padding: 2px 6px;
+  border: 0; border-bottom: 2px solid var(--destaque); border-radius: 4px 4px 0 0;
+  background: var(--superficie-2); color: var(--texto); font: inherit; text-align: center;
+}
+.lacuna:focus { outline: none; background: var(--destaque-suave); }
+.lacuna.certa { border-color: var(--certo); color: var(--certo); font-weight: 700; }
+.lacuna.errada { border-color: var(--errado); color: var(--errado); text-decoration: line-through; }
+.feedback { clear: both; margin: 10px 0 0; font-size: 0.93rem; }
+.feedback.ok { color: var(--certo); }
+.feedback.nao { color: var(--errado); }
+.feedback strong { color: inherit; }
+.aviso-ex { color: var(--errado); font-weight: 600; margin: 4px 0 0; min-height: 1.2em; }
+.resultado-ex { margin-top: 8px; }
+
 /* ===================================================================== Baixar */
 .passos { padding-left: 1.2rem; }
 .passos li { margin: 6px 0; }

@@ -8,10 +8,32 @@
  * Marcações aceitas nos textos:
  *   **negrito**   *itálico*   ~~riscado (forma errada)~~
  */
-window.GUIA = { secoes: [] };
+window.GUIA = { secoes: [], exercicios: {} };
 
 function secao(dados) {
   GUIA.secoes.push(dados);
+}
+
+/*
+ * Exercícios de um capítulo (arquivos da pasta exercicios/):
+ *   exercicios('id-do-capitulo', [ escolha(...), completar(...), ... ]);
+ */
+function exercicios(idSecao, lista) {
+  GUIA.exercicios[idSecao] = lista;
+}
+
+/* Múltipla escolha. A PRIMEIRA opção é a certa; na tela a ordem é embaralhada. */
+function escolha(pergunta, opcoes, explicacao) {
+  return { tipo: 'escolha', pergunta, opcoes, explicacao };
+}
+
+/*
+ * Completar a lacuna digitando. Marque a lacuna com ___ na pergunta.
+ * respostas: um texto ou uma lista com todas as respostas aceitas.
+ * Não diferencia maiúsculas e ignora ponto final no fim.
+ */
+function completar(pergunta, respostas, explicacao) {
+  return { tipo: 'completar', pergunta, respostas: [].concat(respostas), explicacao };
 }
 
 /*

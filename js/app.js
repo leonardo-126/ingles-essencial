@@ -126,12 +126,12 @@
       <ol>
         ${secoes
           .map(
-            (s) => `<li><a href="#/secao/${s.id}"${marcar('#/secao/' + s.id)} class="${estudadas.has(s.id) ? 'feito' : ''}">
+            (s) => `<li><a href="#/secao/${s.id}"${marcar('#/secao/' + s.id) || marcar('#/exercicios/' + s.id)} class="${estudadas.has(s.id) ? 'feito' : ''}">
               <span class="num">${estudadas.has(s.id) ? '✓' : doisDigitos(s.numero)}</span>${escapar(s.titulo)}</a></li>`
           )
           .join('')}
       </ol>
-      <p class="nav-progresso">${estudadas.size} de ${secoes.length} capítulos estudados</p>`;
+      <p class="nav-progresso">${estudadas.size} de ${secoes.length} capítulos concluídos</p>`;
   }
 
   const botaoMenu = document.querySelector('.menu-btn');
@@ -233,6 +233,7 @@
   function paginaInicio() {
     const proxima = secoes.find((s) => !estudadas.has(s.id)) || secoes[0];
     const pct = Math.round((estudadas.size / secoes.length) * 100);
+    const notas = Exercicios.notas();
     main.innerHTML = `
       <section class="hero">
         <p class="kicker">Guia de estudo · Inglês</p>
@@ -246,7 +247,7 @@
         </div>
       </section>
       <div class="resumo-progresso">
-        <span class="suave">${estudadas.size} de ${secoes.length} capítulos estudados (${pct}%)</span>
+        <span class="suave">${estudadas.size} de ${secoes.length} capítulos concluídos (${pct}%) — conclua um capítulo acertando os exercícios dele.</span>
         <div class="barra" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
       </div>
       <h2>Capítulos</h2>
@@ -254,7 +255,9 @@
         ${secoes
           .map(
             (s) => `<a class="cartao-secao" href="#/secao/${s.id}">
-              <div class="topo-cartao"><span class="selo">${doisDigitos(s.numero)}</span>${estudadas.has(s.id) ? '<span class="ok">✓ estudado</span>' : ''}</div>
+              <div class="topo-cartao"><span class="selo">${doisDigitos(s.numero)}</span>${
+                estudadas.has(s.id) ? `<span class="ok">✓ concluído${notas[s.id] ? ` · ${notas[s.id].acertos}/${notas[s.id].total}` : ''}</span>` : ''
+              }</div>
               <h3>${escapar(s.titulo)}</h3>
               <p>${escapar(s.resumo || '')}</p>
             </a>`
@@ -273,6 +276,13 @@
     const proxima = secoes[indice + 1];
     const baralhos = Praticar.baralhosDaSecao(s.id);
     const feita = estudadas.has(s.id);
+    const temExercicios = Exercicios.tem(s.id);
+    const nota = Exercicios.notas()[s.id];
+    const textoNota = nota ? `melhor nota ${nota.acertos}/${nota.total}` : '';
+    const botaoExercicios = `<a class="botao" href="#/exercicios/${s.id}">📝 ${feita ? 'Refazer os exercícios' : 'Fazer os exercícios'}</a>`;
+    const situacao = temExercicios
+      ? `${botaoExercicios}${feita ? `<span class="ok">✓ Concluído${textoNota ? ' · ' + textoNota : ''}</span>` : textoNota ? `<span class="suave">${textoNota}</span>` : ''}`
+      : `<button type="button" class="botao secundario marcar" aria-pressed="${feita}">${feita ? '✓ Concluído' : 'Marcar como concluído'}</button>`;
 
     main.innerHTML = `
       <article class="secao">
@@ -281,7 +291,7 @@
           <h1>${escapar(s.titulo)}</h1>
           ${s.intro ? `<p class="intro">${formatar(s.intro)}</p>` : ''}
           <div class="secao-acoes">
-            <button type="button" class="botao secundario marcar" aria-pressed="${feita}">${feita ? '✓ Estudado' : 'Marcar como estudado'}</button>
+            ${situacao}
             ${
               baralhos.length > 2
                 ? `<a class="botao secundario" href="#/praticar/capitulo/${s.id}">🃏 Praticar este capítulo (${baralhos.length} baralhos)</a>`
@@ -290,16 +300,39 @@
           </div>
         </header>
         ${renderizarBlocos(s.blocos)}
+        ${
+          temExercicios
+            ? `<section class="caixa convite-ex">
+                <div><h3>${feita ? '✓ Capítulo concluído' : 'Terminou de estudar?'}</h3>
+                <p class="suave">${feita ? 'Refaça os exercícios quando quiser treinar de novo.' : `Faça os ${GUIA.exercicios[s.id].length} exercícios do capítulo. Acertando a maioria, ele fica concluído.`}</p></div>
+                ${botaoExercicios}
+              </section>`
+            : ''
+        }
         <nav class="paginacao" aria-label="Capítulos vizinhos">
           ${anterior ? `<a href="#/secao/${anterior.id}"><small>← Anterior</small>${escapar(anterior.titulo)}</a>` : '<span></span>'}
           ${proxima ? `<a href="#/secao/${proxima.id}" style="text-align:right"><small>Próximo →</small>${escapar(proxima.titulo)}</a>` : '<span></span>'}
         </nav>
       </article>`;
-    main.querySelector('.marcar').addEventListener('click', () => {
+    main.querySelector('.marcar')?.addEventListener('click', () => {
       alternarEstudada(s.id);
       paginaSecao(s.id);
     });
     document.title = `${s.titulo} — ${CONFIG.nome}`;
+  }
+
+  function paginaExercicios(id) {
+    const indice = secoes.findIndex((s) => s.id === id);
+    if (indice < 0) return paginaNaoEncontrada();
+    const s = secoes[indice];
+    Exercicios.renderizar(main, s, secoes[indice + 1], { formatar, escapar }, (idConcluido) => {
+      if (!estudadas.has(idConcluido)) {
+        estudadas.add(idConcluido);
+        armazenamento.gravar('ie-estudadas', [...estudadas]);
+      }
+      montarLateral();
+    });
+    document.title = `Exercícios: ${s.titulo} — ${CONFIG.nome}`;
   }
 
   /* busca em todo o conteúdo: tabelas, notas, listas e exemplos */
@@ -427,10 +460,11 @@
       document.getElementById('velocidade-valor').textContent = faixa.value + 'x';
     });
     document.getElementById('zerar').addEventListener('click', () => {
-      if (!confirm('Apagar os capítulos marcados como estudados e o progresso dos flashcards?')) return;
+      if (!confirm('Apagar os capítulos concluídos, as notas dos exercícios e o progresso dos flashcards?')) return;
       estudadas.clear();
       armazenamento.gravar('ie-estudadas', []);
       Praticar.zerar();
+      Exercicios.zerar();
       montarLateral();
       paginaBaixar();
     });
@@ -454,6 +488,7 @@
     if (partes[0] !== 'busca' && campoBusca.value) campoBusca.value = '';
     if (!partes.length) paginaInicio();
     else if (partes[0] === 'secao') paginaSecao(partes[1]);
+    else if (partes[0] === 'exercicios') paginaExercicios(partes[1]);
     else if (partes[0] === 'praticar') {
       Praticar.renderizar(main, partes.slice(1), { formatar, escapar, botaoOuvir, falar });
       document.title = `Praticar — ${CONFIG.nome}`;

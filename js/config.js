@@ -7,4 +7,7 @@ window.CONFIG = {
   // Com ele preenchido, a página "Baixar" mostra o botão para baixar o site inteiro em .zip
   // e o rodapé mostra o link do código.
   repositorio: 'https://github.com/leonardo-126/ingles-essencial',
+
+  // Parte das questões que é preciso acertar para concluir um capítulo (0.7 = 70%, ou 7 de 10).
+  notaParaConcluir: 0.7,
 };
