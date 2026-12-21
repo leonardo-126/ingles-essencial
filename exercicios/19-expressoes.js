@@ -9,4 +9,5 @@ exercicios('expressoes', [
   escolha('O que significa **Break a leg!**?', ['Boa sorte!', 'Cuidado para não cair!', 'Pare agora!'], '**Break a leg!** = boa sorte (muito usado antes de apresentações).'),
   escolha('O que significa **The ball is in your court**?', ['A decisão é sua.', 'A bola está na quadra.', 'Você perdeu.'], '**The ball is in your court** = agora é com você, a decisão é sua.'),
   completar('Better late than ___. (Antes tarde do que nunca.)', 'never', '**Better late than never.**'),
+  escolha('No restaurante, como pedir a conta?', ['Could we have the check, please?', 'Could we have the count, please?', 'Could we pay the account, please?'], 'A conta do restaurante é **the check** (EUA) ou **the bill** (Reino Unido).'),
 ]);

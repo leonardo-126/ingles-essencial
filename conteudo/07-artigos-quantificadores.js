@@ -18,14 +18,15 @@ sem artigo | generalizações, plural/incontável geral, refeições, idiomas, e
     lista([
       'Profissões levam **a/an**: *She is a doctor* (não ~~She is doctor~~).',
       'Sem artigo: *go to school / work / bed / church, at home, by car / bus*.',
-      'Com **the**: rios, oceanos, cadeias de montanhas, alguns países (the USA, the UK, the Netherlands), instrumentos musicais (play the piano).',
+      'Com **the**: rios, oceanos, cadeias de montanhas, alguns países (the USA, the UK, the Netherlands), instrumentos musicais (play the piano; no inglês americano também se diz play piano).',
     ]),
 
     tabela('7.2 Plural dos substantivos', ['Regra', 'Exemplo'], `
 Geral: + s | book → books
--s, -ss, -sh, -ch, -x, -o: + es | bus → buses, box → boxes, potato → potatoes
+-s, -ss, -sh, -ch, -x: + es; muitas em -o também | bus → buses, box → boxes, potato → potatoes (mas photo → photos, piano → pianos, video → videos)
 consoante + y → -ies | city → cities, baby → babies
--f / -fe → -ves | leaf → leaves, knife → knives, wife → wives
+vogal + y: só + s | boy → boys, day → days
+-f / -fe → -ves (na maioria) | leaf → leaves, knife → knives, wife → wives (mas roof → roofs, chef → chefs, belief → beliefs)
 Irregulares | man → men, woman → women, child → children, person → people, foot → feet, tooth → teeth, mouse → mice
 Iguais no singular e plural | sheep, fish, deer, series, species
 `, { ingles: [1] }),
@@ -43,7 +44,7 @@ Iguais no singular e plural | sheep, fish, deer, series, species
     tabela('7.4 Quantificadores', ['Palavra', 'Usa com', 'Exemplo'], `
 much | incontáveis (negativa/pergunta) | I don't have much time. | Não tenho muito tempo.
 many | contáveis plural | How many books? | Quantos livros?
-a lot of / lots of | ambos (afirmativa) | She has a lot of friends. | Ela tem muitos amigos.
+a lot of / lots of | ambos (mais comum na afirmativa; também vale em negativa e pergunta) | She has a lot of friends. | Ela tem muitos amigos.
 little / a little | incontáveis (pouco / um pouco) | I have a little money. | Tenho um pouco de dinheiro.
 few / a few | contáveis (poucos / alguns) | A few people came. | Algumas pessoas vieram.
 some | afirmativas e ofertas/pedidos | Would you like some coffee? | Quer um pouco de café?

@@ -1,6 +1,7 @@
 (function () {
   const colunas = ['Inglês', 'Português'];
   const cartoes = { baralho: 'Expressões úteis', frente: 0, verso: [1] };
+  const situacoes = { baralho: 'Frases para situações do dia a dia', frente: 0, verso: [1] };
 
   secao({
     id: 'expressoes',
@@ -38,7 +39,7 @@ How do you pronounce this? | Como se pronuncia isto?
       tabela('19.3 Opinião, concordância e discordância', colunas, `
 I agree with you. | Concordo com você.
 I don't think so. | Acho que não.
-Exactly! / Absolutely! | Exatamente!
+Exactly! / Absolutely! | Exatamente! / Com certeza!
 That's a good point. | Bom argumento.
 I see what you mean, but... | Entendo o que você quer dizer, mas...
 I'm not so sure about that. | Não tenho tanta certeza.
@@ -59,11 +60,48 @@ Best regards / Kind regards | Atenciosamente
 I'll get back to you. | Te dou um retorno.
 `, { cartoes }),
 
-      tabela('19.5 Expressões idiomáticas comuns', colunas, `
+      tabela('19.5 No restaurante', colunas, `
+Can I see the menu, please? | Pode me trazer o cardápio, por favor?
+I'd like the chicken, please. | Eu quero o frango, por favor.
+Can I get a glass of water? | Pode me trazer um copo de água?
+Could we have the check, please? | Pode trazer a conta, por favor?
+Is service included? | O serviço está incluído?
+For here or to go? | Para comer aqui ou para viagem?
+`, { cartoes: situacoes }),
+
+      tabela('19.6 Nas compras', colunas, `
+How much is this? | Quanto custa isto?
+Can I try this on? | Posso provar isto?
+Do you have this in a smaller size? | Tem um tamanho menor?
+Can I pay by card? | Posso pagar com cartão?
+I'm just looking, thanks. | Só estou olhando, obrigado.
+`, { cartoes: situacoes }),
+
+      tabela('19.7 Pedir e dar direções', colunas, `
+Excuse me, where is the station? | Com licença, onde fica a estação?
+How do I get to the airport? | Como eu chego ao aeroporto?
+Go straight ahead. | Siga em frente.
+Turn left. / Turn right. | Vire à esquerda. / Vire à direita.
+It's on the corner. | Fica na esquina.
+It's next to the bank. | Fica ao lado do banco.
+Is it far from here? | É longe daqui?
+`, { cartoes: situacoes }),
+
+      tabela('19.8 Ao telefone', colunas, `
+Hello, this is Ana. | Alô, aqui é a Ana.
+Who's calling? | Quem fala?
+Can I speak to Mr. Silva? | Posso falar com o Sr. Silva?
+Hold on, please. | Aguarde, por favor.
+Can I leave a message? | Posso deixar um recado?
+I'll call you back. | Eu te ligo de volta.
+Sorry, wrong number. | Desculpe, número errado.
+`, { cartoes: situacoes }),
+
+      tabela('19.9 Expressões idiomáticas comuns', colunas, `
 It's a piece of cake. | É moleza.
 Break a leg! | Boa sorte! (artes)
 Hit the books. | Estudar muito.
-It's raining cats and dogs. | Está chovendo canivetes.
+It's raining cats and dogs. | Está chovendo canivetes. (antiquada; hoje se diz mais "It's pouring")
 Once in a blue moon. | Muito raramente.
 Under the weather. | Meio doente, indisposto.
 Cost an arm and a leg. | Custar os olhos da cara.

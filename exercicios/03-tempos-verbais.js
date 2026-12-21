@@ -9,6 +9,7 @@ exercicios('tempos-verbais', [
   escolha("Look at those clouds! It ___ rain.", ['is going to', 'will', 'goes to'], 'Previsão com evidência (as nuvens): **going to**.'),
   completar('She ___ English every night. (study)', 'studies', 'Consoante + y na 3ª pessoa: troca y por **-ies** (*studies*).'),
   escolha('Qual é o passado de **stop**?', ['stopped', 'stoped', 'stopt'], 'Consoante-vogal-consoante tônica: dobra a consoante (**stopped**).'),
-  completar('He ___ work on Sundays. (negativa)', ["doesn't", 'does not'], "Com he, she, it a negativa é **doesn't** + verbo sem -s."),
+  completar('He ___ work on Sundays. (negativa, presente)', ["doesn't", 'does not'], "Com he, she, it a negativa é **doesn't** + verbo sem -s."),
   escolha('___ she speak English?', ['Does', 'Do', 'Is'], 'Pergunta no simple present com he, she, it: **Does**.'),
+  escolha('I ___ the answer.', ['know', 'am knowing', 'knowing'], '**know** é verbo de estado: não vai para o -ing.'),
 ]);

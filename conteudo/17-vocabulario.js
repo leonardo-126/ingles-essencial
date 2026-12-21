@@ -19,7 +19,9 @@ uncle / aunt | tio / tia
 cousin | primo(a)
 nephew / niece | sobrinho / sobrinha
 husband / wife | marido / esposa
-in-laws | sogros
+in-laws | sogros; família do cônjuge
+mother-in-law / father-in-law | sogra / sogro
+brother-in-law / sister-in-law | cunhado / cunhada
 stepfather | padrasto
 sibling | irmão(ã) (neutro)
 relatives | parentes
@@ -160,7 +162,7 @@ upset | chateado
 worried | preocupado
 scared | com medo
 proud | orgulhoso
-jealous | ciumento
+jealous | com ciúme; com inveja
 lonely | solitário
 grateful | grato
 shy | tímido
@@ -178,11 +180,11 @@ mean | malvado
 day / week / month / year | dia / semana / mês / ano
 Monday...Sunday | segunda... domingo
 weekend | fim de semana
-weekday | dia útil
+weekday | dia de semana (segunda a sexta)
 today / tomorrow / yesterday | hoje / amanhã / ontem
 the day after tomorrow | depois de amanhã
 the day before yesterday | anteontem
-fortnight | quinzena
+fortnight | quinzena, duas semanas (uso britânico)
 quarter | trimestre
 decade / century | década / século
 early / late | cedo / tarde
@@ -194,7 +196,7 @@ lately | ultimamente
 sunny | ensolarado
 cloudy | nublado
 rainy | chuvoso
-windy | ventando
+windy | com vento, ventoso
 foggy | com neblina
 storm | tempestade
 thunder / lightning | trovão / relâmpago
@@ -223,6 +225,55 @@ to delete | apagar
 to share | compartilhar
 wireless | sem fio
 charger | carregador
+`),
+      tema('Cores', `
+red | vermelho
+blue | azul
+green | verde
+yellow | amarelo
+black | preto
+white | branco
+gray / grey | cinza
+brown | marrom
+orange | laranja
+pink | rosa
+purple | roxo
+light blue / dark blue | azul-claro / azul-escuro
+`),
+      tema('Roupas', `
+shirt | camisa
+T-shirt | camiseta
+pants (US) / trousers (UK) | calça
+jeans | calça jeans
+shorts | bermuda, short
+dress | vestido
+skirt | saia
+jacket | jaqueta
+coat | casaco
+sweater | suéter, blusa de frio
+shoes | sapatos
+sneakers (US) / trainers (UK) | tênis
+socks | meias
+hat / cap | chapéu / boné
+to wear | usar, estar vestindo
+to try on | provar (roupa)
+`),
+      tema('Compras e dinheiro', `
+store (US) / shop (UK) | loja
+price | preço
+cheap / expensive | barato / caro
+discount / sale | desconto / liquidação
+cash | dinheiro vivo
+credit card / debit card | cartão de crédito / de débito
+change | troco
+receipt | recibo, nota
+cashier | caixa (pessoa)
+checkout | caixa (lugar de pagar)
+size | tamanho
+to spend | gastar
+to save | economizar, poupar
+bill (US) / note (UK) | nota (de dinheiro)
+coin | moeda
 `),
     ],
   });

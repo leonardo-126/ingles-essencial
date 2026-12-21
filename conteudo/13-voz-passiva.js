@@ -19,7 +19,18 @@ Modal | You must finish the report. | The report must be finished.
 This book was written by Machado de Assis. | Este livro foi escrito por Machado de Assis.
 `),
 
-    subtitulo('13.2 Discurso indireto (Reported Speech)'),
+    subtitulo('13.2 Have / get something done (mandar fazer)'),
+    paragrafo(
+      'Quando outra pessoa faz o serviço para você, use **have/get + objeto + particípio**: *I had my hair cut* = cortei o cabelo (no salão). ' +
+        'Dizer *I cut my hair* significa que você mesmo cortou.'
+    ),
+    exemplos(`
+I had my hair cut yesterday. | Cortei o cabelo ontem (no salão).
+We are having the house painted. | Estamos mandando pintar a casa.
+I need to get my car fixed. | Preciso mandar consertar o carro.
+`),
+
+    subtitulo('13.3 Discurso indireto (Reported Speech)'),
     paragrafo('Ao relatar o que alguém disse, o tempo verbal geralmente "volta" um passo no passado.'),
     tabela('', ['Direto', 'Indireto'], `
 "I am tired." (present) | She said (that) she was tired.

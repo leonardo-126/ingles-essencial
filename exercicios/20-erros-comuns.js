@@ -9,4 +9,6 @@ exercicios('erros-comuns', [
   escolha('Qual frase está certa?', ['I missed the bus.', 'I lost the bus.', 'I losted the bus.'], 'Perder um transporte = **miss**.'),
   escolha('Qual frase está certa?', ['It is raining.', 'Is raining.', 'It raining.'], 'Sujeito obrigatório: **It is raining**.'),
   escolha('Qual frase está certa?', ['I want you to come.', 'I want that you come.', 'I want you come.'], '**want** + pessoa + **to** + verbo.'),
+  escolha('Para dizer "Estou entediado":', ["I'm bored.", "I'm boring.", "I'm bore."], '**bored** = entediado. *I\'m boring* quer dizer "eu sou chato".'),
+  escolha('Para perguntar o nome de algo em inglês:', ['What do you call this?', 'How do you call this?', 'How is called this?'], 'Para perguntar o nome: **What do you call...?**'),
 ]);

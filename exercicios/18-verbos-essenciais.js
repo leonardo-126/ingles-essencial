@@ -1,6 +1,6 @@
 exercicios('verbos-essenciais', [
   escolha('O que significa **borrow**?', ['pegar emprestado', 'emprestar a alguém', 'devolver'], '**borrow** = pegar emprestado. Emprestar a alguém é *lend*.'),
-  escolha('O que significa **wonder**?', ['perguntar-se', 'maravilhar', 'esperar'], '**wonder** = perguntar-se (*I wonder why...*).'),
+  escolha('O que significa **wonder**?', ['perguntar-se', 'lembrar', 'esperar'], '**wonder** = perguntar-se (*I wonder why...*).'),
   completar('Como se diz "consertar"? Can you ___ my bike?', ['fix', 'repair'], '"Consertar" = **fix** (ou *repair*).'),
   escolha('O que significa **miss**?', ['sentir falta, perder (ônibus)', 'perguntar', 'misturar'], '**miss** = sentir falta (*I miss you*) ou perder um transporte (*I missed the bus*).'),
   escolha('O que significa **complain**?', ['reclamar', 'completar', 'explicar'], '**complain** = reclamar.'),

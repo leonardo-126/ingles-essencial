@@ -54,7 +54,7 @@ learn | learnt/learned | learnt/learned | aprender
 leave | left | left | sair, deixar
 lend | lent | lent | emprestar
 let | let | let | deixar, permitir
-lie | lay | lain | deitar
+lie | lay | lain | deitar-se, estar deitado (lie = mentir é regular: lied, lied)
 lose | lost | lost | perder
 make | made | made | fazer, fabricar
 mean | meant | meant | significar
@@ -62,10 +62,10 @@ meet | met | met | conhecer, encontrar
 pay | paid | paid | pagar
 put | put | put | colocar
 quit | quit | quit | desistir, largar
-read | read | read | ler (pron. /red/ no passado)
+read | read | read | ler (pron. /red/ no passado e no particípio)
 ride | rode | ridden | andar (de bicicleta, cavalo)
 ring | rang | rung | tocar (campainha)
-rise | rose | risen | subir, levantar
+rise | rose | risen | subir, levantar-se, nascer (o sol)
 run | ran | run | correr
 say | said | said | dizer
 see | saw | seen | ver

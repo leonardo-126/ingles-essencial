@@ -1,12 +1,12 @@
 # Inglês Essencial
 
 Guia gratuito para aprender inglês, explicado em português: conectores, tempos verbais, verbos irregulares,
-modais, preposições, phrasal verbs, falsos cognatos, vocabulário por temas e muito mais.
+modais, preposições, phrasal verbs, falsos cognatos, vocabulário por temas, números e datas, pronúncia e muito mais.
 
-- **21 capítulos** com tabelas, regras, dicas e exemplos traduzidos.
+- **24 capítulos** com tabelas, regras, dicas e exemplos traduzidos.
 - **Pronúncia:** o botão 🔊 lê em voz alta cada palavra e exemplo em inglês (voz do próprio navegador).
-- **Exercícios em cada capítulo** (210 no total): múltipla escolha e completar a lacuna, com correção e explicação.
-  Acertando 7 de 10, o capítulo fica concluído.
+- **Exercícios em cada capítulo** (257 no total): múltipla escolha e completar a lacuna, com correção e explicação.
+  Acertando 70% das questões, o capítulo fica concluído.
 - **Flashcards e quiz** montados a partir do conteúdo, com progresso salvo no aparelho.
 - **Busca** em todo o guia, sem acento e sem diferenciar maiúsculas.
 - **Funciona offline:** dá para instalar como aplicativo ou baixar o site inteiro e abrir o `index.html`.

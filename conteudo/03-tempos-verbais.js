@@ -2,7 +2,7 @@ secao({
   id: 'tempos-verbais',
   numero: 3,
   titulo: 'Tempos Verbais (Verb Tenses)',
-  resumo: 'Os 12 tempos com fórmula, uso e palavras-chave, mais as regras de -s, -ed e -ing.',
+  resumo: 'Os 12 tempos (e o going to) com fórmula, uso e palavras-chave, mais as regras de -s, -ed e -ing.',
   intro:
     'Cada tempo tem uma estrutura fixa. Aprenda a fórmula, o uso e as palavras que costumam acompanhá-lo (time expressions).',
   blocos: [
@@ -17,8 +17,9 @@ you | you work | you are working | you worked | you have worked | you will work
 they | they work | they are working | they worked | they have worked | they will work
 `, { ingles: [0, 1, 2, 3, 4, 5] }),
     dica(
-      'Repare: no presente, só **he, she, it** mudam (*works*, *is working*, *has worked*). ' +
-        'No passado e no futuro, a forma é a mesma para todos os pronomes.'
+      'Repare: no Simple Present e no Present Perfect, só **he, she, it** mudam (*works*, *has worked*). ' +
+        'No Present Continuous o auxiliar muda: **I am**, **he/she/it is**, **you/we/they are**. ' +
+        'No Simple Past e no futuro com will, a forma é a mesma para todos (exceção: o verbo *to be* — *I was, you were*).'
     ),
 
     tabela('Simple Present: negativa e pergunta com cada pronome', ['Pronome', 'Afirmativa', 'Negativa', 'Pergunta'], `
@@ -59,7 +60,7 @@ they | they work | they don't work | Do they work?
       interrogativa: 'Did + S + verbo?',
       uso: 'Ação concluída em um momento definido do passado.',
       palavras: 'yesterday, last week, ago, in 2010, when I was a child',
-      exemplo: ['I visited Paris last year. Did you see it?', 'Visitei Paris ano passado. Você viu?'],
+      exemplo: ['I visited Paris last year. Did you watch the game yesterday?', 'Visitei Paris ano passado. Você viu o jogo ontem?'],
     }),
     tempo('Past Continuous', {
       afirmativa: 'S + was/were + -ing',
@@ -79,7 +80,7 @@ they | they work | they don't work | Do they work?
     }),
     tempo('Present Perfect Continuous', {
       afirmativa: 'S + have/has been + -ing',
-      negativa: "S + haven't been + -ing",
+      negativa: "S + haven't/hasn't been + -ing",
       interrogativa: 'Have/Has + S + been + -ing?',
       uso: 'Ação que começou no passado e continua (ênfase na duração).',
       palavras: 'for, since, all day, how long',
@@ -133,6 +134,14 @@ they | they work | they don't work | Do they work?
       palavras: 'by, by the time, before',
       exemplo: ['By 2030, I will have finished college.', 'Até 2030, terei terminado a faculdade.'],
     }),
+    tempo('Future Perfect Continuous', {
+      afirmativa: 'S + will have been + -ing',
+      negativa: "S + won't have been + -ing",
+      interrogativa: 'Will + S + have been + -ing?',
+      uso: 'Duração de uma ação até um momento do futuro.',
+      palavras: 'by, by the time, for',
+      exemplo: ['By June, I will have been working here for ten years.', 'Em junho, vai fazer dez anos que eu trabalho aqui.'],
+    }),
 
     tabela('3.1 Regras da terceira pessoa (he/she/it) no presente', ['Regra', 'Exemplo'], `
 Regra geral: + s | work → works, play → plays
@@ -146,7 +155,8 @@ Irregular | have → has
 Regra geral: + ed | work → worked
 Termina em -e: + d | live → lived
 Consoante + y: troca por -ied | study → studied
-CVC tônica (consoante-vogal-consoante): dobra a consoante | stop → stopped, plan → planned
+Vogal + y: só + ed | play → played, enjoy → enjoyed
+CVC com a última sílaba tônica: dobra a consoante (nunca w, x, y) | stop → stopped, plan → planned, prefer → preferred (mas fix → fixed, visit → visited)
 `, { ingles: [1] }),
     paragrafo(
       '**Pronúncia do -ed:** /t/ após sons surdos (worked, watched), /d/ após sons sonoros (played, lived), /ɪd/ após t ou d ' +
@@ -174,5 +184,16 @@ Did you call him this morning? (a manhã acabou) | Você ligou para ele hoje de 
       '**For** = duração (for two years, for a long time). **Since** = ponto de início (since 2019, since Monday, since I was a child). ' +
         '"Moro aqui há 3 anos" = *I have lived here for 3 years* (nunca ~~I live here for 3 years~~).'
     ),
+
+    subtitulo('3.5 Verbos de estado (não vão para o -ing)'),
+    paragrafo(
+      'Verbos que falam de estado, sentimento ou opinião — **know, like, love, hate, want, need, believe, understand, remember, own, belong** — ' +
+        'normalmente não são usados no present continuous, mesmo falando de agora.'
+    ),
+    exemplos(`
+I know the answer. | Eu sei a resposta. (nunca ~~I'm knowing~~)
+I need help now. | Preciso de ajuda agora. (nunca ~~I'm needing~~)
+She wants a coffee. | Ela quer um café.
+`),
   ],
 });

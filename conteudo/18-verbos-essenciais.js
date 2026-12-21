@@ -4,7 +4,8 @@ secao({
   titulo: '100 Verbos Essenciais do Dia a Dia',
   resumo: 'Os verbos que aparecem em quase toda conversa.',
   intro:
-    'Estes verbos aparecem em quase toda conversa. Se você dominar todos, já consegue se comunicar bastante.',
+    'Estes verbos aparecem em quase toda conversa e são regulares (passado com -ed). Os irregulares mais usados — be, have, do, go, get, ' +
+    'make, say, know… — estão no capítulo 4. Dominando as duas listas, você já consegue se comunicar bastante.',
   blocos: [
     tabela('', ['Verbo', 'Tradução'], `
 accept | aceitar
@@ -15,11 +16,11 @@ appear | aparecer
 arrive | chegar
 ask | perguntar, pedir
 avoid | evitar
+believe | acreditar
 borrow | pegar emprestado
 call | ligar, chamar
 change | mudar, trocar
 check | verificar
-choose | escolher
 clean | limpar
 close | fechar
 compare | comparar
@@ -34,7 +35,7 @@ develop | desenvolver
 die | morrer
 enjoy | aproveitar, curtir
 explain | explicar
-fail | falhar
+fail | falhar; ser reprovado
 fill | encher
 finish | terminar
 fix | consertar
@@ -54,7 +55,7 @@ kill | matar
 kiss | beijar
 laugh | rir
 like | gostar
-listen | escutar
+listen (to) | escutar
 live | morar, viver
 look | olhar, parecer
 love | amar
@@ -82,7 +83,7 @@ repeat | repetir
 rest | descansar
 return | voltar, devolver
 save | salvar, economizar
-search | procurar
+search (for) | procurar (search a place = vasculhar)
 share | compartilhar
 smile | sorrir
 start | começar
@@ -99,7 +100,7 @@ try | tentar, experimentar
 turn | virar
 use | usar
 visit | visitar
-wait | esperar
+wait (for) | esperar
 walk | caminhar
 want | querer
 wash | lavar

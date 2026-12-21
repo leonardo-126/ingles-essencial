@@ -1,15 +1,15 @@
 secao({
   id: 'plano-de-estudo',
-  numero: 21,
+  numero: 24,
   titulo: 'Como Construir Vocabulário — Plano de Estudo',
   resumo: 'Técnicas que funcionam e um plano semanal pronto para seguir.',
   intro: 'Técnicas simples para aprender palavras novas e não esquecer mais.',
   blocos: [
     lista([
-      '**Repetição espaçada:** use flashcards (a aba **Praticar** deste site, ou o Anki, que é gratuito). Revise a palavra 1 dia, 3 dias, 7 dias e 30 dias depois de aprender.',
+      '**Repetição espaçada:** use flashcards (a aba **Praticar** deste site, ou o Anki, gratuito no computador, no Android e na web). Revise a palavra 1 dia, 3 dias, 7 dias e 30 dias depois de aprender.',
       '**Aprenda em blocos (chunks):** em vez de decorar "decision", decore "make a decision". Frases inteiras fixam melhor.',
       '**Crie suas próprias frases:** para cada palavra nova, escreva 2 frases sobre a sua vida real.',
-      '**10 palavras por dia** = 300 por mês = mais de 3.600 por ano. Com cerca de 3.000 palavras você entende ~90% das conversas comuns.',
+      '**10 palavras por dia** = 300 por mês = mais de 3.600 por ano. Com cerca de 3.000 palavras (as mais frequentes) você já conhece cerca de 90% das palavras de uma conversa comum.',
       '**Input diário:** séries com legenda em inglês, podcasts, músicas e notícias fáceis (VOA Learning English, BBC Learning English).',
       '**Shadowing:** ouça um trecho curto e repita imitando entonação e ritmo. Excelente para pronúncia. Use o botão 🔊 dos exemplos deste site.',
       '**Fale sozinho:** narre o que está fazendo em inglês ("Now I\'m making coffee...").',
@@ -31,7 +31,7 @@ Domingo | Revisão | Revise todos os flashcards e a lista de erros comuns.
     exercicio(
       'Exercício modelo com conectores: leia o texto e identifique cada conector e sua função.',
       'Last year I decided to learn English **because** I wanted a better job. **At first**, it was difficult; **however**, ' +
-        "I didn't give up. I studied every day **in order to** improve quickly. **In addition**, I watched series with English subtitles. " +
+        "I didn't give up. I studied every day **in order to** improve quickly. **In addition**, I watched TV shows with English subtitles. " +
         '**Although** I still make mistakes, I can now understand most conversations. **As a result**, I got a promotion. ' +
         '**In short**, studying English changed my life.',
       'because (causa), at first (tempo), however (contraste), in order to (finalidade), in addition (adição), ' +

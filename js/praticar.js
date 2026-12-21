@@ -232,7 +232,19 @@ window.Praticar = (function () {
       .slice(0, Math.min(10, baralho.cartoes.length))
       .map((cartao) => {
         const certa = cartao[campo];
-        const outras = embaralhar([...new Set(baralho.cartoes.map((c) => c[campo]).filter((t) => t !== certa))]).slice(0, 3);
+        // tira das opções erradas os cartões com o mesmo sentido (ex.: also / too = "também"),
+        // para o quiz não marcar como errada uma opção que também está certa
+        const termos = (t) =>
+          t.replace(/\([^)]*\)/g, '').split(/[,/·;]/).map((s) => s.trim().toLowerCase()).filter(Boolean);
+        const daCerta = new Set(termos(cartao.verso));
+        const outras = embaralhar([
+          ...new Set(
+            baralho.cartoes
+              .filter((c) => c.frente !== cartao.frente && !termos(c.verso).some((t) => daCerta.has(t)))
+              .map((c) => c[campo])
+              .filter((t) => t !== certa)
+          ),
+        ]).slice(0, 3);
         return { cartao, certa, opcoes: embaralhar([certa, ...outras]) };
       });
     return { id: baralho.id, inverter, perguntas, pos: 0, acertos: 0, resposta: null, erros: [] };

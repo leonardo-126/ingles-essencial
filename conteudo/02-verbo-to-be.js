@@ -38,7 +38,8 @@ they | them | their | theirs | themselves | eles(as) / os / deles
 She loves me. | Ela me ama. (objeto: recebe a ação; vem depois do verbo ou da preposição)
 This is my book. | Este é o meu livro. (possessivo adjetivo: vem antes do substantivo)
 The book is mine. | O livro é meu. (possessivo pronome: fica no lugar do substantivo)
-I did it myself. | Eu mesmo fiz. (reflexivo: a própria pessoa)
+I hurt myself. | Eu me machuquei. (reflexivo: a ação volta para quem a pratica)
+I did it myself. | Eu mesmo fiz. (ênfase: a própria pessoa, sem ajuda)
 `),
     atencao("**its** (possessivo, sem apóstrofo) ≠ **it's** (= it is). *The dog wagged its tail. It's a nice day.*"),
 
@@ -75,5 +76,25 @@ they | they have | they don't have | Do they have? | they had
       'Com **he, she, it** é **has**: *She has a car* (nunca ~~She have a car~~). Mas na negativa e na pergunta volta para **have**: ' +
         "*She doesn't have a car. Does she have a car?*"
     ),
+
+    tabela('2.5 Demonstrativos: this, that, these, those', ['Palavra', 'Uso', 'Exemplo'], `
+this | isto, este/esta (perto, singular) | This is my phone. | Este é o meu celular.
+these | estes/estas (perto, plural) | These are my keys. | Estas são as minhas chaves.
+that | aquilo, aquele/aquela (longe, singular) | That car is new. | Aquele carro é novo.
+those | aqueles/aquelas (longe, plural) | Those people are tourists. | Aquelas pessoas são turistas.
+`),
+    dica(
+      'Pense em **here** (aqui) para *this / these* e em **there** (ali) para *that / those*. ' +
+        'Ao telefone, para se apresentar: *This is Ana* (Aqui é a Ana).'
+    ),
+
+    tabela('2.6 Imperativo: ordens, pedidos e convites', ['Uso', 'Exemplo'], `
+Ordem ou instrução | Open the door. | Abra a porta.
+Negativa: Don't + verbo | Don't touch it. | Não toque nisso.
+Pedido educado: please | Please sit down. | Sente-se, por favor.
+Convite ou sugestão: Let's + verbo | Let's go! | Vamos!
+Sugestão negativa: Let's not | Let's not argue. | Não vamos discutir.
+`, { ingles: [1] }),
+    regra('O imperativo é o verbo na forma básica, **sem sujeito**, igual para uma ou várias pessoas: *Come here!* (Venha aqui! / Venham aqui!).'),
   ],
 });

@@ -27,14 +27,14 @@ get on / off | subir / descer (ônibus, trem) | Get off at the next stop.
 get in / out | entrar / sair (carro) | Get in the car.
 pick up | buscar, pegar | I'll pick you up at 8.
 drop off | deixar (alguém em algum lugar) | Drop me off here.
-set up | montar, configurar | Let's set up the meeting.
+set up | montar, configurar; organizar, marcar | Let's set up the meeting.
 figure out | entender, descobrir | I can't figure it out.
 run out of | ficar sem | We ran out of milk.
-break down | quebrar (máquina); desabar | My car broke down.
+break down | quebrar (máquina); desabar (emocionalmente) | My car broke down.
 call off | cancelar | They called off the game.
 put off | adiar | Don't put it off.
 bring up | mencionar; criar (filhos) | She brought up an idea.
-grow up | crescer | I grew up in Bahia.
+grow up | crescer (virar adulto, ser criado) | I grew up in Bahia.
 fill in / out | preencher | Fill out this form.
 hang out | sair, passar tempo junto | Let's hang out.
 show up | aparecer | He showed up late.
@@ -57,5 +57,10 @@ log in / out | entrar / sair (sistema) | Log in with your email.
 calm down | acalmar-se | Calm down, please.
 cheer up | animar-se | Cheer up!
 `, { ingles: [0, 2], cartoes: { baralho: 'Phrasal verbs', frente: 0, verso: [1] } }),
+    regra(
+      'Em muitos phrasal verbs, o objeto pode ficar no meio ou no fim: *Turn off the lights* / *Turn the lights off*. ' +
+        'Mas se o objeto for um **pronome** (it, him, her, them), ele fica **no meio**: *Turn it off* (nunca ~~Turn off it~~), ' +
+        '*Look it up*, *Throw it away*. Alguns nunca se separam: *look after her*, *get over it*.'
+    ),
   ],
 });

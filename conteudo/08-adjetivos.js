@@ -9,9 +9,9 @@ secao({
     tabela('8.1 Comparativo e superlativo', ['Tipo de adjetivo', 'Comparativo', 'Superlativo'], `
 1 sílaba: + er / + est | tall → taller (than) | the tallest
 Termina em -e: + r / + st | nice → nicer | the nicest
-CVC: dobra consoante | big → bigger | the biggest
+1 sílaba em consoante-vogal-consoante: dobra a consoante | big → bigger | the biggest
 2 sílabas terminando em -y: -ier / -iest | happy → happier | the happiest
-2+ sílabas: more / most | expensive → more expensive | the most expensive
+3+ sílabas e a maioria das de 2 sílabas: more / most | expensive → more expensive | the most expensive
 Irregular | good → better | the best
 Irregular | bad → worse | the worst
 Irregular | far → farther/further | the farthest/furthest
@@ -21,6 +21,12 @@ Irregular | little → less | the least
     exemplos(`
 My house is bigger than yours. This is the best day of my life. The more you practice, the better you get. | Minha casa é maior que a sua. Este é o melhor dia da minha vida. Quanto mais você pratica, melhor fica.
 `),
+
+    tabela('Igualdade e inferioridade', ['Estrutura', 'Exemplo'], `
+as + adjetivo + as (tão... quanto) | She is as tall as her father. | Ela é tão alta quanto o pai.
+not as + adjetivo + as (não tão... quanto) | This phone is not as expensive as that one. | Este celular não é tão caro quanto aquele.
+less + adjetivo + than (menos... que) | This book is less interesting than the movie. | Este livro é menos interessante que o filme.
+`, { ingles: [1] }),
 
     subtitulo('8.2 Ordem dos adjetivos'),
     paragrafo(
@@ -53,6 +59,9 @@ sometimes | 50% | I sometimes cook. | Às vezes eu cozinho.
 rarely / seldom | 10% | He rarely calls. | Ele raramente liga.
 never | 0% | I never drink coffee. | Nunca bebo café.
 `),
-    regra('Advérbios de frequência ficam **antes do verbo principal** e **depois do verbo to be**: *I always study* / *I am always tired*.'),
+    regra(
+      'Advérbios de frequência ficam **antes do verbo principal** e **depois do verbo to be, de auxiliares e de modais**: ' +
+        '*I always study* / *I am always tired* / *I have never been there* / *I can always help*.'
+    ),
   ],
 });

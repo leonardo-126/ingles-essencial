@@ -12,7 +12,7 @@ make a decision (decidir) | do the dishes (lavar a louça)
 make money (ganhar dinheiro) | do business (fazer negócios)
 make friends (fazer amigos) | do exercise (fazer exercício)
 make a phone call (telefonar) | do your best (fazer o seu melhor)
-make a plan (fazer um plano) | do a favor (fazer um favor)
+make a plan (fazer um plano) | do someone a favor (fazer um favor a alguém)
 make noise (fazer barulho) | do the laundry (lavar roupa)
 make dinner (fazer o jantar) | do research (pesquisar)
 make an effort (esforçar-se) | do the shopping (fazer compras)
@@ -33,6 +33,18 @@ have fun | take your time | get old
 have a headache | take care | get up (levantar-se)
 have a conversation | take notes | get the point (entender)
 `, { ingles: [] }),
+    tabela('16.3 Outras combinações frequentes', ['Inglês', 'Português'], `
+pay attention | prestar atenção
+spend / save / waste time | passar / economizar / perder tempo
+keep / break a promise | cumprir / quebrar uma promessa
+catch a cold | pegar um resfriado
+heavy rain / heavy traffic | chuva forte / trânsito pesado
+strong coffee | café forte
+make sense | fazer sentido
+tell the truth / tell a lie | dizer a verdade / contar uma mentira
+ask a question | fazer uma pergunta
+fall in love | apaixonar-se
+`, { cartoes: { baralho: 'Collocations', frente: 0, verso: [1] } }),
     dica(
       '**GET** é um dos verbos mais versáteis: obter (*get a ticket*), ficar/tornar-se (*get cold*), chegar (*get to work*), entender (*I get it*).'
     ),

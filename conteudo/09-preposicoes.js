@@ -14,7 +14,7 @@ in | meses, anos, estações, séculos, partes do dia | in July, in 2020, in sum
 
     tabela('9.2 IN, ON, AT — lugar', ['Preposição', 'Uso', 'Exemplos'], `
 at | ponto específico, endereço com número | at the door, at the bus stop, at home, at work, at 25 Oak Street
-on | superfície, rua, andar, transporte grande | on the table, on the wall, on Oak Street, on the 3rd floor, on the bus
+on | superfície, rua, andar, transporte público, bicicleta/moto | on the table, on the wall, on Oak Street, on the 3rd floor, on the bus
 in | dentro, cidades, países, carro/táxi | in the box, in London, in Brazil, in the car, in bed
 `, { ingles: [0, 2] }),
 
@@ -22,11 +22,11 @@ in | dentro, cidades, países, carro/táxi | in the box, in London, in Brazil, i
 under | embaixo de
 over / above | acima de, sobre
 next to / beside | ao lado de
-between | entre (dois)
-among | entre (vários)
+between | entre (itens separados, geralmente dois)
+among | entre (no meio de um grupo)
 behind | atrás de
-in front of | em frente a
-opposite | em frente (do outro lado)
+in front of | na frente de, diante de
+opposite | em frente a (do outro lado, de frente para)
 near | perto de
 far from | longe de
 inside / outside | dentro / fora

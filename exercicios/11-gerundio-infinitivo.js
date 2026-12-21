@@ -9,4 +9,5 @@ exercicios('gerundio-infinitivo', [
   completar('Thanks for ___. (come)', 'coming', 'Depois de preposição (*for*), o verbo vai com **-ing**.'),
   escolha("I'm good at ___.", ['cooking', 'cook', 'to cook'], 'Depois de preposição (*at*), o verbo vai com **-ing**.'),
   completar('We hope ___ you soon. (see)', 'to see', '**hope** pede **to** + verbo.'),
+  escolha('She made me ___.', ['laugh', 'to laugh', 'laughing'], '**make** + pessoa + verbo **sem to**: *She made me laugh*.'),
 ]);

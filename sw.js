@@ -5,7 +5,7 @@
  * (v1 → v2 …). Assim quem já instalou recebe a versão nova.
  * Ao criar um arquivo novo em conteudo/ ou exercicios/, inclua também na lista ARQUIVOS.
  */
-const VERSAO = 'ingles-essencial-v3';
+const VERSAO = 'ingles-essencial-v4';
 
 const ARQUIVOS = [
   './',
@@ -37,7 +37,10 @@ const ARQUIVOS = [
   'conteudo/18-verbos-essenciais.js',
   'conteudo/19-expressoes.js',
   'conteudo/20-erros-comuns.js',
-  'conteudo/21-plano-de-estudo.js',
+  'conteudo/21-numeros-datas-horas.js',
+  'conteudo/22-possessivo-contracoes-maiusculas.js',
+  'conteudo/23-pronuncia.js',
+  'conteudo/24-plano-de-estudo.js',
   'exercicios/01-conectores.js',
   'exercicios/02-verbo-to-be.js',
   'exercicios/03-tempos-verbais.js',
@@ -58,7 +61,10 @@ const ARQUIVOS = [
   'exercicios/18-verbos-essenciais.js',
   'exercicios/19-expressoes.js',
   'exercicios/20-erros-comuns.js',
-  'exercicios/21-plano-de-estudo.js',
+  'exercicios/21-numeros-datas-horas.js',
+  'exercicios/22-possessivo-contracoes-maiusculas.js',
+  'exercicios/23-pronuncia.js',
+  'exercicios/24-plano-de-estudo.js',
   'icons/favicon.svg',
   'icons/icon-192.png',
   'icons/icon-512.png',

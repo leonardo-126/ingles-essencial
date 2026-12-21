@@ -9,4 +9,5 @@ exercicios('perguntas', [
   completar("I'm late, ___ I?", "aren't", "Exceção: com *I am*, a tag é **aren't I?**"),
   escolha('Qual pergunta indireta está certa?', ['Could you tell me where the station is?', 'Could you tell me where is the station?', 'Could you tell me where does the station is?'], 'Na pergunta indireta, a ordem volta a ser a da afirmativa: *where the station **is***.'),
   completar('How ___ do you exercise? — Three times a week.', 'often', 'Frequência: **How often**.'),
+  completar('Do you like coffee? — Yes, I ___.', 'do', 'Resposta curta: sujeito + o auxiliar da pergunta (**do**).'),
 ]);

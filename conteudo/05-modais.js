@@ -5,13 +5,14 @@ secao({
   resumo: 'can, could, may, might, must, should, would… e os modais no passado.',
   intro:
     'Modais expressam habilidade, permissão, obrigação, possibilidade e conselho. Regras de ouro: **não recebem -s** na 3ª pessoa, ' +
-    '**não usam "to"** depois (exceto ought to / have to) e **formam negativa e pergunta sozinhos**, sem do/does.',
+    '**não usam "to"** depois (exceto ought to) e **formam negativa e pergunta sozinhos**, sem do/does. ' +
+    'Já **have to, need to e used to** funcionam como verbos comuns: *She has to go. Does she need to go? Did you use to play?*',
   blocos: [
     tabela('', ['Modal', 'Uso', 'Exemplo'], `
 can | habilidade, permissão informal, possibilidade | I can swim. Can I sit here? | Eu sei nadar. Posso sentar aqui?
-could | habilidade no passado, pedido educado, possibilidade | Could you help me? I could run fast as a kid. | Você poderia me ajudar? Eu corria rápido quando criança.
+could | habilidade no passado, pedido educado, possibilidade | Could you help me? I could run fast as a kid. | Você poderia me ajudar? Eu conseguia correr rápido quando criança.
 may | permissão formal, possibilidade | May I come in? It may rain. | Posso entrar? Pode ser que chova.
-might | possibilidade remota | I might go to the party. | Talvez eu vá à festa.
+might | possibilidade (um pouco menos certa que may) | I might go to the party. | Talvez eu vá à festa.
 must | obrigação forte, dedução lógica | You must wear a seatbelt. He must be tired. | Você deve usar cinto. Ele deve estar cansado.
 mustn't | proibição | You mustn't smoke here. | Você não pode fumar aqui.
 have to | obrigação externa (regra, situação) | I have to work tomorrow. | Tenho que trabalhar amanhã.
@@ -28,6 +29,10 @@ used to | hábito no passado que não existe mais | I used to play soccer. | Eu 
     atencao(
       "**mustn't** = proibido. **don't have to** = não é obrigatório. São coisas muito diferentes! " +
         "*You mustn't tell him* (não conte de jeito nenhum) x *You don't have to tell him* (você não precisa contar)."
+    ),
+    dica(
+      'Não confunda: **used to + verbo** = costumava (*I used to smoke*). **be used to + -ing** = estar acostumado ' +
+        "(*I'm used to waking up early*). **get used to + -ing** = acostumar-se (*You will get used to living here*)."
     ),
 
     tabela('5.1 Modais no passado (modal + have + particípio)', ['Estrutura', 'Sentido', 'Exemplo'], `

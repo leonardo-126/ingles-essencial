@@ -8,5 +8,5 @@ exercicios('artigos-quantificadores', [
   escolha("I don't have ___ time.", ['much', 'many', 'a few'], '*time* é incontável: **much**.'),
   escolha('How ___ books do you have?', ['many', 'much', 'little'], '*books* é contável no plural: **many**.'),
   completar("I don't have ___ money. (nenhum — frase negativa)", 'any', 'Em negativas e perguntas: **any**.'),
-  escolha('She plays ___ piano.', ['the', 'a', '(sem artigo)'], 'Instrumentos musicais levam **the**: *play the piano*.'),
+  escolha('She plays ___ soccer.', ['(sem artigo)', 'the', 'a'], 'Esportes não levam artigo: *play soccer*. Já instrumentos costumam levar **the**: *play the piano*.'),
 ]);
