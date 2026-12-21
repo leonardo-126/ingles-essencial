@@ -5,7 +5,7 @@
  * (v1 → v2 …). Assim quem já instalou recebe a versão nova.
  * Ao criar um arquivo novo em conteudo/ ou exercicios/, inclua também na lista ARQUIVOS.
  */
-const VERSAO = 'ingles-essencial-v2';
+const VERSAO = 'ingles-essencial-v3';
 
 const ARQUIVOS = [
   './',

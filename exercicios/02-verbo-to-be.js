@@ -9,4 +9,6 @@ exercicios('verbo-to-be', [
   escolha('___ raining.', ['It is', 'Is', 'It'], 'Em inglês o sujeito é obrigatório: **It is raining**.'),
   completar('He ___ hungry. (ele **não** está)', ["isn't", 'is not'], 'Negativa do to be: **is not** (ou **isn\'t**).'),
   escolha('Como se diz "Tem dois carros lá fora"?', ['There are two cars outside.', 'Have two cars outside.', 'There is two cars outside.'], 'Existência no plural: **there are**. Não use *have* para isso.'),
+  completar('She ___ a new car. (have)', 'has', 'Com he, she, it o verbo *have* vira **has**.'),
+  completar('___ are friends. (nós)', 'we', '"Nós" = **we**.'),
 ]);

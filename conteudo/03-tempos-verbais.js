@@ -6,6 +6,37 @@ secao({
   intro:
     'Cada tempo tem uma estrutura fixa. Aprenda a fórmula, o uso e as palavras que costumam acompanhá-lo (time expressions).',
   blocos: [
+    tabela('Um verbo com cada pronome: work (trabalhar)', ['Pronome', 'Simple Present', 'Present Continuous', 'Simple Past', 'Present Perfect', 'Future (will)'], `
+I | I work | I am working | I worked | I have worked | I will work
+you | you work | you are working | you worked | you have worked | you will work
+he | he works | he is working | he worked | he has worked | he will work
+she | she works | she is working | she worked | she has worked | she will work
+it | it works | it is working | it worked | it has worked | it will work
+we | we work | we are working | we worked | we have worked | we will work
+you | you work | you are working | you worked | you have worked | you will work
+they | they work | they are working | they worked | they have worked | they will work
+`, { ingles: [0, 1, 2, 3, 4, 5] }),
+    dica(
+      'Repare: no presente, só **he, she, it** mudam (*works*, *is working*, *has worked*). ' +
+        'No passado e no futuro, a forma é a mesma para todos os pronomes.'
+    ),
+
+    tabela('Simple Present: negativa e pergunta com cada pronome', ['Pronome', 'Afirmativa', 'Negativa', 'Pergunta'], `
+I | I work | I don't work | Do I work?
+you | you work | you don't work | Do you work?
+he | he works | he doesn't work | Does he work?
+she | she works | she doesn't work | Does she work?
+it | it works | it doesn't work | Does it work?
+we | we work | we don't work | Do we work?
+you | you work | you don't work | Do you work?
+they | they work | they don't work | Do they work?
+`, { ingles: [0, 1, 2, 3] }),
+    regra(
+      "Com **he, she, it** use **doesn't / does**, e o verbo volta para a forma sem -s: *She doesn't work. Does she work?* " +
+        "(nunca ~~She doesn't works~~)."
+    ),
+
+    subtitulo('Os tempos verbais, um por um'),
     tempo('Simple Present', {
       afirmativa: 'S + verbo (he/she/it + s)',
       negativa: "S + don't/doesn't + verbo",
