@@ -7,7 +7,7 @@ secao({
     'Ordem: **(Palavra interrogativa) + Auxiliar + Sujeito + Verbo principal**. Exemplo: *Where do you live?* ' +
     'Exceção: quando *who* ou *what* é o **sujeito**, não há auxiliar: *Who called you?* (não ~~Who did call you?~~).',
   blocos: [
-    tabela('', ['Palavra', 'Significado', 'Exemplo'], `
+    tabela('', ['Palavra', 'Tradução', 'Exemplo'], `
 What | o que, qual | What is your name? | Qual é o seu nome?
 Which | qual (entre opções) | Which color do you prefer? | Qual cor você prefere?
 Who | quem | Who called you? | Quem te ligou?

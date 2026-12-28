@@ -1,5 +1,5 @@
 (function () {
-  const colunas = ['Conector', 'Significado', 'Exemplo'];
+  const colunas = ['Conector', 'Tradução', 'Exemplo'];
   const cartoes = { baralho: 'Conectores', frente: 0, verso: [1] };
 
   secao({

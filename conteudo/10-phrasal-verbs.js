@@ -6,7 +6,7 @@ secao({
   intro:
     'Phrasal verbs são verbo + partícula (preposição/advérbio) que formam um novo significado. São extremamente comuns na fala do dia a dia.',
   blocos: [
-    tabela('', ['Phrasal verb', 'Significado', 'Exemplo'], `
+    tabela('', ['Phrasal verb', 'Tradução', 'Exemplo'], `
 wake up | acordar | I wake up at 6.
 get up | levantar-se | I get up early.
 turn on / off | ligar / desligar | Turn off the lights.

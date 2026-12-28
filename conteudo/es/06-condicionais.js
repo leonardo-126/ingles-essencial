@@ -30,7 +30,7 @@ ellos / ellas / ustedes | hablaran | tuvieran | fueran | pudieran
         'Existe também a forma em **-se** (*tuviese, hablase*), com o mesmo sentido.'
     ),
     atencao('*Hablara, tuviera* parecem o nosso "falara, tivera", mas querem dizer "**falasse, tivesse**".'),
-    tabela('6.2 Outras formas de condição', ['Expressão', 'Significado', 'Exemplo'], `
+    tabela('6.2 Outras formas de condição', ['Expressão', 'Tradução', 'Exemplo'], `
 de + infinitivo | se (formal) | De haberlo sabido, no habría venido. | Se eu soubesse, não teria vindo.
 como + subjuntivo | se (ameaça, aviso) | Como llegues tarde, me voy. | Se você chegar tarde, vou embora.
 a no ser que + subjuntivo | a não ser que | Iré a no ser que llueva. | Irei, a não ser que chova.

@@ -6,7 +6,7 @@ secao({
   intro:
     'Alguns sons do inglês não existem no português e mudam o sentido da palavra. Ouça cada exemplo no 🔊 e repita em voz alta.',
   blocos: [
-    tabela('Pares que mudam o sentido', ['Palavra', 'Significado', 'Palavra', 'Significado'], `
+    tabela('Pares que mudam o sentido', ['Palavra', 'Tradução', 'Palavra', 'Tradução'], `
 ship | navio | sheep | ovelha
 live | morar, viver | leave | sair, deixar
 sit | sentar | seat | assento

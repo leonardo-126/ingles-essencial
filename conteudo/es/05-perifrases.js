@@ -7,7 +7,7 @@ secao({
     'Perífrases são dois verbos que funcionam como um: *tengo que salir*, *voy a comer*. ' +
     'O primeiro é conjugado; o segundo fica no infinitivo, no gerúndio ou no particípio. A **preposição** no meio é o que mais engana.',
   blocos: [
-    tabela('5.1 Obrigação, conselho e possibilidade', ['Perífrase', 'Significado', 'Exemplo'], `
+    tabela('5.1 Obrigação, conselho e possibilidade', ['Perífrase', 'Tradução', 'Exemplo'], `
 tener que + infinitivo | ter que | Tengo que trabajar mañana. | Tenho que trabalhar amanhã.
 hay que + infinitivo | é preciso (para todos) | Hay que comprar pan. | É preciso comprar pão.
 deber + infinitivo | dever | Debes descansar más. | Você deve descansar mais.
@@ -21,7 +21,7 @@ necesitar + infinitivo | precisar | Necesito hablar contigo. | Preciso falar com
     atencao(
       '"Precisar **de**" é *necesitar* **sem preposição**: *Necesito ayuda* (nunca ~~Necesito de ayuda~~). E o **que** de *tener que* é obrigatório: *Tengo **que** ir* (nunca ~~Tengo ir~~ nem ~~Tengo de ir~~).'
     ),
-    tabela('5.2 Tempo: antes, durante e depois', ['Perífrase', 'Significado', 'Exemplo'], `
+    tabela('5.2 Tempo: antes, durante e depois', ['Perífrase', 'Tradução', 'Exemplo'], `
 ir a + infinitivo | ir (futuro próximo) | Vamos a cenar fuera. | Vamos jantar fora.
 estar por + infinitivo | estar para (América) | Estoy por salir. | Estou para sair.
 estar a punto de + infinitivo | estar prestes a | El tren está a punto de salir. | O trem está prestes a sair.

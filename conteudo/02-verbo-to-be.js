@@ -7,7 +7,7 @@ secao({
     'Em inglês a ordem básica é rígida: **Sujeito + Verbo + Objeto** (SVO). O sujeito quase nunca é omitido — diferente do português, ' +
     'não dá para dizer só "~~Is raining~~"; diga *It is raining*.',
   blocos: [
-    tabela('2.1 Pronomes pessoais: quem faz a ação', ['Pronome', 'Significado', 'Exemplo'], `
+    tabela('2.1 Pronomes pessoais: quem faz a ação', ['Pronome', 'Tradução', 'Exemplo'], `
 I | eu | I am a student. | Eu sou estudante.
 you | você | You are my friend. | Você é meu amigo.
 he | ele | He is tall. | Ele é alto.

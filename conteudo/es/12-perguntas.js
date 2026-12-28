@@ -6,7 +6,7 @@ secao({
   intro:
     'A pergunta abre com **¿** e fecha com **?**. As palavras interrogativas **sempre levam acento**. O sujeito, quando aparece, vai **depois do verbo**: *¿Dónde vive Ana?*',
   blocos: [
-    tabela('', ['Palavra', 'Significado', 'Exemplo'], `
+    tabela('', ['Palavra', 'Tradução', 'Exemplo'], `
 qué | que, o que | ¿Qué quieres? | O que você quer?
 cuál / cuáles | qual / quais | ¿Cuál es tu número? | Qual é o seu número?
 quién / quiénes | quem (um / vários) | ¿Quiénes son ellos? | Quem são eles?

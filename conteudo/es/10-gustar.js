@@ -36,7 +36,7 @@ Quiero ir. | Yo también. | Yo no.
 No quiero ir. | Yo tampoco. | Yo sí.
 `, { ouvir: [0, 1, 2] }),
     atencao('"Eu também não" = ***yo tampoco*** / ***a mí tampoco***, nunca ~~yo también no~~.'),
-    tabela('10.3 Verbos que funcionam como gustar', ['Verbo', 'Significado', 'Exemplo'], `
+    tabela('10.3 Verbos que funcionam como gustar', ['Verbo', 'Tradução', 'Exemplo'], `
 encantar | adorar | Me encanta esta canción. | Adoro esta música.
 interesar | interessar | Me interesa la historia. | Eu me interesso por história.
 importar | importar | No me importa. | Não me importo.

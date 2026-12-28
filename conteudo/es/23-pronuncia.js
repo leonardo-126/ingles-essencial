@@ -32,7 +32,7 @@ güe, güi | com trema, o "u" se pronuncia | pingüino, vergüenza | pinguim, ve
       '**s** entre vogais não vira "z": *casa* soa "cassa", *mesa* soa "messa".',
       'Emende as palavras: *mis amigos* soa "mi-sa-mi-gos", sem "z".',
     ]),
-    tabela('23.3 Pares que mudam o sentido', ['Palavra', 'Significado', 'Palavra', 'Significado'], `
+    tabela('23.3 Pares que mudam o sentido', ['Palavra', 'Tradução', 'Palavra', 'Tradução'], `
 pero | mas | perro | cachorro
 caro | caro | carro | carro
 ahora | agora | ahorra | economiza

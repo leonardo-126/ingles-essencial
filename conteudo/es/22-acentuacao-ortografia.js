@@ -18,7 +18,7 @@ Antepenúltima (esdrújula) | sempre | música, teléfono, sábado
     atencao(
       'Palavras em **-ía** têm o "i" forte: *energ**í**a*, *alegr**í**a*. Já *familia, historia, academia, farmacia* não levam acento.'
     ),
-    tabela('22.2 Acento que muda o sentido', ['Sem acento', 'Significado', 'Com acento', 'Significado'], `
+    tabela('22.2 Acento que muda o sentido', ['Sem acento', 'Tradução', 'Com acento', 'Tradução'], `
 el | o (artigo) | él | ele
 tu | teu, seu | tú | você
 mi | meu | mí | mim

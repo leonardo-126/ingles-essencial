@@ -30,7 +30,7 @@ ciento | cien (antes de substantivo e de mil) | cien personas, cien mil | cem pe
 `, { ouvir: [0, 1, 2] }),
     dica('Depois do substantivo, ou sozinho, volta a forma completa: *un día **bueno***, *el piso **primero***, *No hay **ninguno***. E o feminino não muda: *una **buena** idea*.'),
 
-    tabela('8.3 Comparativos', ['Estrutura', 'Significado', 'Exemplo'], `
+    tabela('8.3 Comparativos', ['Estrutura', 'Tradução', 'Exemplo'], `
 más ... que | mais ... (do) que | Ana es más alta que Luis. | Ana é mais alta que o Luis.
 menos ... que | menos ... (do) que | Este hotel es menos caro que el otro. | Este hotel é menos caro que o outro.
 tan ... como | tão ... quanto | Soy tan alto como tú. | Sou tão alto quanto você.
