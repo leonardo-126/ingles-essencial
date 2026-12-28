@@ -403,11 +403,14 @@ td .en em, .exemplos .en { font-style: italic; }
   .empilhar tbody tr:nth-child(even) td { background: none; }
   .empilhar tbody tr:nth-child(even) { background: var(--superficie-2); }
   .empilhar td { border: 0; padding: 3px 0; }
-  .empilhar td::before {
+  .empilhar td::before, .empilhar .trad::before {
     content: attr(data-rotulo); display: block;
     font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--suave);
   }
   .empilhar td:first-child::before { display: none; }
+  /* a tradução do exemplo também ganha rótulo, como as colunas */
+  .empilhar .trad { margin-top: 6px; font-size: 0.94rem; }
+  .empilhar .trad::before { content: 'Tradução'; }
   .tempo dl { grid-template-columns: 1fr; }
 }
 
