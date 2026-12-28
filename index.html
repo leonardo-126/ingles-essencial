@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Inglês Essencial — conectores, regras e vocabulário</title>
-  <meta name="description" content="Guia gratuito para aprender inglês, explicado em português: conectores, tempos verbais, verbos irregulares, vocabulário, pronúncia, flashcards e quiz. Funciona offline.">
+  <title>Inglês e Espanhol Essencial — conectores, regras e vocabulário</title>
+  <meta name="description" content="Guia gratuito para aprender inglês e espanhol, explicado em português: conectores, tempos verbais, verbos irregulares, vocabulário, pronúncia, flashcards e quiz. Funciona offline.">
   <meta name="theme-color" content="#0f3d5e">
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -18,6 +18,7 @@
     <button class="icone-btn menu-btn" type="button" aria-label="Abrir o menu de capítulos" aria-expanded="false">☰</button>
     <a class="marca" href="#/"><img src="icons/favicon.svg" alt=""><span>Inglês Essencial</span></a>
     <div class="busca"><input type="search" placeholder="Buscar palavra, regra ou expressão…" aria-label="Buscar no guia" autocomplete="off"></div>
+    <nav class="idiomas abas" aria-label="Idioma do curso"></nav>
     <button class="icone-btn tema-btn" type="button" aria-label="Alternar tema claro ou escuro" title="Tema claro/escuro">◐</button>
   </header>
 
@@ -28,9 +29,14 @@
     </main>
   </div>
 
+  <div class="fundo-menu"></div>
+
   <!-- Base e configurações -->
   <script src="js/config.js"></script>
   <script src="js/base.js"></script>
+
+  <!-- ============ Inglês ============ -->
+  <script>curso('en');</script>
 
   <!-- Conteúdo: um arquivo por capítulo. Ao criar um arquivo novo, inclua aqui e no sw.js. -->
   <script src="conteudo/01-conectores.js"></script>
@@ -83,6 +89,59 @@
   <script src="exercicios/22-possessivo-contracoes-maiusculas.js"></script>
   <script src="exercicios/23-pronuncia.js"></script>
   <script src="exercicios/24-plano-de-estudo.js"></script>
+
+  <!-- ============ Espanhol ============ -->
+  <script>curso('es');</script>
+
+  <script src="conteudo/es/01-conectores.js"></script>
+  <script src="conteudo/es/02-ser-estar-haber.js"></script>
+  <script src="conteudo/es/03-tempos-verbais.js"></script>
+  <script src="conteudo/es/04-verbos-irregulares.js"></script>
+  <script src="conteudo/es/05-perifrases.js"></script>
+  <script src="conteudo/es/06-condicionais.js"></script>
+  <script src="conteudo/es/07-artigos-genero-plural.js"></script>
+  <script src="conteudo/es/08-adjetivos.js"></script>
+  <script src="conteudo/es/09-preposicoes.js"></script>
+  <script src="conteudo/es/10-gustar.js"></script>
+  <script src="conteudo/es/11-subjuntivo-imperativo.js"></script>
+  <script src="conteudo/es/12-perguntas.js"></script>
+  <script src="conteudo/es/13-voz-passiva.js"></script>
+  <script src="conteudo/es/14-pronomes.js"></script>
+  <script src="conteudo/es/15-falsos-cognatos.js"></script>
+  <script src="conteudo/es/16-colocacoes.js"></script>
+  <script src="conteudo/es/17-vocabulario.js"></script>
+  <script src="conteudo/es/18-verbos-essenciais.js"></script>
+  <script src="conteudo/es/19-expressoes.js"></script>
+  <script src="conteudo/es/20-erros-comuns.js"></script>
+  <script src="conteudo/es/21-numeros-datas-horas.js"></script>
+  <script src="conteudo/es/22-acentuacao-ortografia.js"></script>
+  <script src="conteudo/es/23-pronuncia.js"></script>
+  <script src="conteudo/es/24-plano-de-estudo.js"></script>
+
+  <script src="exercicios/es/01-conectores.js"></script>
+  <script src="exercicios/es/02-ser-estar-haber.js"></script>
+  <script src="exercicios/es/03-tempos-verbais.js"></script>
+  <script src="exercicios/es/04-verbos-irregulares.js"></script>
+  <script src="exercicios/es/05-perifrases.js"></script>
+  <script src="exercicios/es/06-condicionais.js"></script>
+  <script src="exercicios/es/07-artigos-genero-plural.js"></script>
+  <script src="exercicios/es/08-adjetivos.js"></script>
+  <script src="exercicios/es/09-preposicoes.js"></script>
+  <script src="exercicios/es/10-gustar.js"></script>
+  <script src="exercicios/es/11-subjuntivo-imperativo.js"></script>
+  <script src="exercicios/es/12-perguntas.js"></script>
+  <script src="exercicios/es/13-voz-passiva.js"></script>
+  <script src="exercicios/es/14-pronomes.js"></script>
+  <script src="exercicios/es/15-falsos-cognatos.js"></script>
+  <script src="exercicios/es/16-colocacoes.js"></script>
+  <script src="exercicios/es/17-vocabulario.js"></script>
+  <script src="exercicios/es/18-verbos-essenciais.js"></script>
+  <script src="exercicios/es/19-expressoes.js"></script>
+  <script src="exercicios/es/20-erros-comuns.js"></script>
+  <script src="exercicios/es/21-numeros-datas-horas.js"></script>
+  <script src="exercicios/es/22-acentuacao-ortografia.js"></script>
+  <script src="exercicios/es/23-pronuncia.js"></script>
+  <script src="exercicios/es/24-plano-de-estudo.js"></script>
 
   <!-- Aplicativo -->
   <script src="js/praticar.js"></script>

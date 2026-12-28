@@ -8,10 +8,54 @@
  * Marcações aceitas nos textos:
  *   **negrito**   *itálico*   ~~riscado (forma errada)~~
  */
-window.GUIA = { secoes: [], exercicios: {} };
+
+/* ------------------------------------------------------------------ cursos (idiomas)
+ * Cada idioma de CONFIG.cursos tem seu próprio conteúdo e seu próprio progresso.
+ * O curso aberto vem do endereço: #/secao/... é o curso padrão, #/es/secao/... é o espanhol.
+ * Sem endereço (abrir o site ou o aplicativo), vale o último curso usado.
+ */
+function cursoDoEndereco() {
+  const primeiro = location.hash.replace(/^#\/?/, '').split('/')[0];
+  if (Object.hasOwn(CONFIG.cursos, primeiro)) return primeiro;
+  if (!location.hash) {
+    try {
+      const salvo = localStorage.getItem('ie-curso');
+      if (salvo && Object.hasOwn(CONFIG.cursos, salvo)) return salvo;
+    } catch (e) {
+      /* sem armazenamento: abre o curso padrão */
+    }
+  }
+  return CONFIG.cursoPadrao;
+}
+
+/* começo dos endereços de um curso: '#' no padrão, '#/es' no espanhol */
+function raizDoCurso(id) {
+  return id === CONFIG.cursoPadrao ? '#' : '#/' + id;
+}
+
+window.CURSO = (function () {
+  const id = cursoDoEndereco();
+  return {
+    ...CONFIG.cursos[id],
+    id,
+    raiz: raizDoCurso(id),
+    // nome da chave no localStorage; o inglês mantém as chaves antigas para ninguém perder o progresso
+    chave: (nome) => (id === 'en' ? 'ie-' + nome : `ie-${id}-${nome}`),
+  };
+})();
+
+const GUIAS = {};
+for (const id of Object.keys(CONFIG.cursos)) GUIAS[id] = { secoes: [], exercicios: {} };
+window.GUIA = GUIAS[CURSO.id]; // o curso aberto agora
+
+let guiaEmCarga = GUIAS[CONFIG.cursoPadrao];
+/* No index.html, vem antes dos arquivos de cada idioma: o que carregar depois entra nesse curso. */
+function curso(id) {
+  guiaEmCarga = GUIAS[id];
+}
 
 function secao(dados) {
-  GUIA.secoes.push(dados);
+  guiaEmCarga.secoes.push(dados);
 }
 
 /*
@@ -19,7 +63,7 @@ function secao(dados) {
  *   exercicios('id-do-capitulo', [ escolha(...), completar(...), ... ]);
  */
 function exercicios(idSecao, lista) {
-  GUIA.exercicios[idSecao] = lista;
+  guiaEmCarga.exercicios[idSecao] = lista;
 }
 
 /* Múltipla escolha. A PRIMEIRA opção é a certa; na tela a ordem é embaralhada. */
@@ -30,7 +74,7 @@ function escolha(pergunta, opcoes, explicacao) {
 /*
  * Completar a lacuna digitando. Marque a lacuna com ___ na pergunta.
  * respostas: um texto ou uma lista com todas as respostas aceitas.
- * Não diferencia maiúsculas e ignora ponto final no fim.
+ * Não diferencia maiúsculas e ignora ponto final no fim. Se faltar só um acento, aceita e avisa.
  */
 function completar(pergunta, respostas, explicacao) {
   return { tipo: 'completar', pergunta, respostas: [].concat(respostas), explicacao };
@@ -42,8 +86,9 @@ function completar(pergunta, respostas, explicacao) {
  *
  * opcoes (todas opcionais):
  *   traduzir: [índices]  colunas que vêm seguidas da tradução (ex.: [1, 2])
- *   ingles:   [índices]  colunas em inglês, que ganham o botão de ouvir
- *                        (padrão: a primeira coluna e as colunas traduzidas)
+ *   ouvir:    [índices]  colunas no idioma do curso, que ganham o botão de ouvir
+ *                        (padrão: a primeira coluna e as colunas traduzidas).
+ *                        Os capítulos de inglês usam o nome antigo, "ingles": é a mesma coisa.
  *   cartoes:  { baralho, frente, verso, pergunta }  vira baralho de flashcards e quiz
  *                        frente = índice da coluna; verso = lista de índices;
  *                        pergunta = texto do quiz (padrão: "O que significa")
@@ -82,7 +127,7 @@ function lista(itens) {
   return { tipo: 'lista', itens };
 }
 
-/* Frases de exemplo: uma por linha, no formato "inglês | português". */
+/* Frases de exemplo: uma por linha, no formato "frase | tradução". */
 function exemplos(texto) {
   return {
     tipo: 'exemplos',
@@ -110,7 +155,7 @@ function exercicio(enunciado, texto, resposta) {
 function celulasDaLinha(bloco, linha) {
   const total = bloco.colunas.length;
   const traduzidas = bloco.traduzir || (linha.length === total + 1 ? [total - 1] : []);
-  const ingles = bloco.ingles || [0, ...traduzidas];
+  const ingles = bloco.ouvir || bloco.ingles || [0, ...traduzidas];
   const celulas = [];
   let campo = 0;
   for (let coluna = 0; coluna < total; coluna++) {

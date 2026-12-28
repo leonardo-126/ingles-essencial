@@ -1,17 +1,18 @@
-# Inglês Essencial
+# Inglês e Espanhol Essencial
 
-Guia gratuito para aprender inglês, explicado em português: conectores, tempos verbais, verbos irregulares,
-modais, preposições, phrasal verbs, falsos cognatos, vocabulário por temas, números e datas, pronúncia e muito mais.
+Guia gratuito para aprender inglês e espanhol, explicado em português: conectores, tempos verbais, verbos irregulares,
+preposições, falsos cognatos, vocabulário por temas, números e datas, pronúncia e muito mais.
 
-- **24 capítulos** com tabelas, regras, dicas e exemplos traduzidos.
-- **Pronúncia:** o botão 🔊 lê em voz alta cada palavra e exemplo em inglês (voz do próprio navegador).
-- **Exercícios em cada capítulo** (257 no total): múltipla escolha e completar a lacuna, com correção e explicação.
+- **Dois cursos no mesmo site:** os botões **EN** e **ES** no topo trocam o idioma. Cada curso tem o seu progresso.
+- **24 capítulos por idioma** com tabelas, regras, dicas e exemplos traduzidos.
+- **Pronúncia:** o botão 🔊 lê em voz alta cada palavra e exemplo no idioma do curso (voz do próprio navegador).
+- **Exercícios em cada capítulo** (257 em inglês e 261 em espanhol): múltipla escolha e completar a lacuna, com correção e explicação.
   Acertando 70% das questões, o capítulo fica concluído.
 - **Flashcards e quiz** montados a partir do conteúdo, com progresso salvo no aparelho.
 - **Busca** em todo o guia, sem acento e sem diferenciar maiúsculas.
 - **Funciona offline:** dá para instalar como aplicativo ou baixar o site inteiro e abrir o `index.html`.
 - **Tema claro e escuro**, feito para celular e computador.
-- O guia também pode ser baixado em PDF (`assets/guia-ingles.pdf`).
+- O guia de inglês também pode ser baixado em PDF (`assets/guia-ingles.pdf`).
 
 É só HTML, CSS e JavaScript, sem etapa de build e sem dependências.
 
@@ -44,7 +45,7 @@ e abra http://localhost:8100.
 
 ## Como acrescentar conteúdo
 
-Cada capítulo é um arquivo em `conteudo/`. Uma tabela é escrita como texto, uma linha por linha da tabela, com os campos separados por ` | `:
+Cada capítulo é um arquivo em `conteudo/` (inglês) ou `conteudo/es/` (espanhol). Uma tabela é escrita como texto, uma linha por linha da tabela, com os campos separados por ` | `:
 
 ```js
 tabela('Título da tabela', ['Inglês', 'Português'], `
@@ -54,6 +55,7 @@ brother / sister | irmão / irmã
 ```
 
 - Se a linha tiver **um campo a mais** que as colunas, o último é a tradução do exemplo (aparece embaixo, em cinza).
+- A opção `ouvir: [0, 2]` diz quais colunas estão no idioma do curso e ganham o 🔊 (nos capítulos de inglês ela se chama `ingles`).
 - A opção `cartoes` transforma a tabela em baralho de flashcards e quiz. Sem ela, a tabela só aparece na página.
 - Nos textos dá para usar `**negrito**`, `*itálico*` e `~~riscado~~` (para mostrar a forma errada).
 - Outros blocos: `dica(...)`, `regra(...)`, `atencao(...)`, `paragrafo(...)`, `lista([...])`, `exemplos(...)`,
@@ -61,7 +63,7 @@ brother / sister | irmão / irmã
 
 ### Exercícios
 
-Os exercícios de cada capítulo ficam em `exercicios/`, num arquivo com o mesmo número do capítulo:
+Os exercícios de cada capítulo ficam em `exercicios/` ou `exercicios/es/`, num arquivo com o mesmo número do capítulo:
 
 ```js
 exercicios('conectores', [
@@ -73,14 +75,21 @@ exercicios('conectores', [
 
 - `escolha(pergunta, opções, explicação)`: a **primeira opção é a certa**. Na tela, a ordem é embaralhada.
 - `completar(pergunta, resposta, explicação)`: marque a lacuna com `___`. Para aceitar mais de uma resposta, use uma lista.
-  A correção não diferencia maiúsculas e ignora o ponto final.
+  A correção não diferencia maiúsculas e ignora o ponto final. Se faltar só um acento, aceita e avisa.
 - A nota mínima para concluir o capítulo fica em `js/config.js` (`notaParaConcluir`).
 
 **Ao criar um capítulo novo:**
 
 1. Crie o arquivo em `conteudo/` (copie um parecido e mude o `id`, o `numero` e o conteúdo) e, se quiser, o de exercícios em `exercicios/`.
-2. Inclua o `<script>` deles no `index.html`.
+2. Inclua o `<script>` deles no `index.html`, na parte do idioma certo (depois de `curso('en')` ou `curso('es')`).
 3. Inclua os caminhos na lista `ARQUIVOS` do `sw.js`.
+
+### Acrescentar outro idioma
+
+1. Em `js/config.js`, crie um item em `cursos` com a sigla do idioma (por exemplo, `fr`).
+2. Crie os arquivos em `conteudo/fr/` e `exercicios/fr/`.
+3. No `index.html`, ponha `<script>curso('fr');</script>` e, depois dele, os `<script>` dos arquivos.
+4. Inclua tudo na lista `ARQUIVOS` do `sw.js`. O botão do idioma aparece sozinho no topo.
 
 **Sempre que mudar qualquer arquivo**, aumente a `VERSAO` no `sw.js` (`v1` → `v2`…). Assim quem instalou o aplicativo recebe a atualização.
 
@@ -89,13 +98,13 @@ exercicios('conectores', [
 ```
 index.html            página única que carrega tudo
 css/estilo.css        visual (tema claro e escuro, celular)
-js/config.js          nome do site e endereço do repositório
+js/config.js          idiomas do site e endereço do repositório
 js/base.js            funções que montam o conteúdo (tabela, dica, regra…)
 js/app.js             navegação, páginas, busca, voz, progresso e tema
 js/praticar.js        flashcards e quiz
 js/exercicios.js      página de exercícios de cada capítulo
-conteudo/             um arquivo por capítulo
-exercicios/           os exercícios de cada capítulo
+conteudo/             um arquivo por capítulo de inglês (os de espanhol ficam em conteudo/es/)
+exercicios/           os exercícios de cada capítulo (os de espanhol ficam em exercicios/es/)
 sw.js                 guarda o site no aparelho para funcionar offline
 manifest.webmanifest  dados para instalar como aplicativo
 icons/                ícones do aplicativo

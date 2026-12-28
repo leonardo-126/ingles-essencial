@@ -1,6 +1,6 @@
 /*
  * Aplicativo: navegação, páginas, busca, voz, progresso e tema.
- * As páginas ficam no próprio endereço (#/secao/conectores, #/praticar…),
+ * As páginas ficam no próprio endereço (#/secao/conectores, #/es/praticar…),
  * então o site funciona aberto direto do arquivo, sem servidor.
  */
 (function () {
@@ -47,15 +47,18 @@
 
   /* ------------------------------------------------------------------ voz (pronúncia) */
   const temVoz = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-  let vozIngles = null;
+  let vozDoCurso = null;
 
   function escolherVoz() {
     const vozes = speechSynthesis.getVoices();
-    vozIngles =
-      vozes.find((v) => /^en[-_]US/i.test(v.lang) && /google|natural|samantha|aria|jenny/i.test(v.name)) ||
-      vozes.find((v) => /^en[-_]US/i.test(v.lang)) ||
-      vozes.find((v) => /^en/i.test(v.lang)) ||
-      null;
+    const codigo = (v) => v.lang.replace('_', '-').toLowerCase();
+    vozDoCurso = null;
+    for (const sotaque of CURSO.vozes) {
+      const doSotaque = vozes.filter((v) => codigo(v).startsWith(sotaque.toLowerCase()));
+      vozDoCurso = doSotaque.find((v) => /google|natural|samantha|aria|jenny|paulina|dalia/i.test(v.name)) || doSotaque[0];
+      if (vozDoCurso) return;
+    }
+    vozDoCurso = vozes.find((v) => codigo(v).split('-')[0] === CURSO.id) || null;
   }
   if (temVoz) {
     escolherVoz();
@@ -75,24 +78,24 @@
     if (!temVoz) return;
     speechSynthesis.cancel();
     const fala = new SpeechSynthesisUtterance(textoParaFala(texto));
-    fala.lang = 'en-US';
-    if (vozIngles) fala.voice = vozIngles;
+    fala.lang = vozDoCurso ? vozDoCurso.lang.replace('_', '-') : CURSO.vozes[0];
+    if (vozDoCurso) fala.voice = vozDoCurso;
     fala.rate = armazenamento.ler('ie-velocidade', 0.9);
     speechSynthesis.speak(fala);
   }
 
   function botaoOuvir(texto) {
     if (!temVoz || !texto || texto === '—') return '';
-    return `<button class="ouvir" type="button" data-falar="${escapar(semMarcas(texto))}" aria-label="Ouvir em inglês: ${escapar(semMarcas(texto))}" title="Ouvir">🔊</button>`;
+    return `<button class="ouvir" type="button" data-falar="${escapar(semMarcas(texto))}" aria-label="Ouvir em ${CURSO.idioma}: ${escapar(semMarcas(texto))}" title="Ouvir">🔊</button>`;
   }
 
   /* ------------------------------------------------------------------ progresso */
-  const estudadas = new Set(armazenamento.ler('ie-estudadas', []));
+  const estudadas = new Set(armazenamento.ler(CURSO.chave('estudadas'), []));
 
   function alternarEstudada(id) {
     if (estudadas.has(id)) estudadas.delete(id);
     else estudadas.add(id);
-    armazenamento.gravar('ie-estudadas', [...estudadas]);
+    armazenamento.gravar(CURSO.chave('estudadas'), [...estudadas]);
     montarLateral();
   }
 
@@ -114,19 +117,19 @@
 
   /* ------------------------------------------------------------------ menu lateral */
   function montarLateral() {
-    const rotaAtual = location.hash || '#/';
+    const rotaAtual = location.hash || CURSO.raiz + '/';
     const marcar = (href) => (rotaAtual === href || rotaAtual.startsWith(href + '/') ? ' aria-current="page"' : '');
     lateral.innerHTML = `
       <div class="nav-topo">
-        <a href="#/"${rotaAtual === '#/' || rotaAtual === '#' ? ' aria-current="page"' : ''}>🏠 Início</a>
-        <a href="#/praticar"${marcar('#/praticar')}>🃏 Praticar: flashcards e quiz</a>
-        <a href="#/baixar"${marcar('#/baixar')}>⬇️ Baixar e instalar</a>
+        <a href="${CURSO.raiz}/"${rotaAtual === CURSO.raiz + '/' || rotaAtual === CURSO.raiz ? ' aria-current="page"' : ''}>🏠 Início</a>
+        <a href="${CURSO.raiz}/praticar"${marcar(CURSO.raiz + '/praticar')}>🃏 Praticar: flashcards e quiz</a>
+        <a href="${CURSO.raiz}/baixar"${marcar(CURSO.raiz + '/baixar')}>⬇️ Baixar e instalar</a>
       </div>
       <p class="nav-rotulo">Capítulos</p>
       <ol>
         ${secoes
           .map(
-            (s) => `<li><a href="#/secao/${s.id}"${marcar('#/secao/' + s.id) || marcar('#/exercicios/' + s.id)} class="${estudadas.has(s.id) ? 'feito' : ''}">
+            (s) => `<li><a href="${CURSO.raiz}/secao/${s.id}"${marcar(`${CURSO.raiz}/secao/${s.id}`) || marcar(`${CURSO.raiz}/exercicios/${s.id}`)} class="${estudadas.has(s.id) ? 'feito' : ''}">
               <span class="num">${estudadas.has(s.id) ? '✓' : doisDigitos(s.numero)}</span>${escapar(s.titulo)}</a></li>`
           )
           .join('')}
@@ -143,6 +146,30 @@
     const aberto = document.body.classList.toggle('menu-aberto');
     botaoMenu.setAttribute('aria-expanded', String(aberto));
   });
+  // fecha ao tocar fora do menu (no fundo escuro ou no topo) e ao escolher qualquer link dele,
+  // inclusive o da página já aberta, que não muda o endereço
+  document.addEventListener('click', (evento) => {
+    if (!document.body.classList.contains('menu-aberto') || botaoMenu.contains(evento.target)) return;
+    if (!lateral.contains(evento.target) || evento.target.closest('a')) fecharMenu();
+  });
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key !== 'Escape' || !document.body.classList.contains('menu-aberto')) return;
+    fecharMenu();
+    botaoMenu.focus();
+  });
+
+  /* ------------------------------------------------------------------ troca de idioma */
+  function montarIdiomas(pagina) {
+    // Praticar e Baixar existem em todos os cursos; das outras páginas, vai para o início
+    const destino = pagina === 'praticar' || pagina === 'baixar' ? pagina : '';
+    document.querySelector('.idiomas').innerHTML = Object.entries(CONFIG.cursos)
+      .map(
+        ([id, c]) => `<a href="${raizDoCurso(id)}/${destino}" title="Estudar ${escapar(c.idioma)}" aria-label="Estudar ${escapar(c.idioma)}"${
+          id === CURSO.id ? ' aria-current="true"' : ''
+        }>${escapar(id.toUpperCase())}</a>`
+      )
+      .join('');
+  }
 
   /* ------------------------------------------------------------------ blocos de conteúdo */
   function celula(c, rotulo) {
@@ -236,14 +263,13 @@
     const notas = Exercicios.notas();
     main.innerHTML = `
       <section class="hero">
-        <p class="kicker">Guia de estudo · Inglês</p>
-        <h1>Conectores, regras e vocabulário essencial</h1>
-        <p>Um guia completo, explicado em português, para construir vocabulário e dominar as principais regras da língua inglesa.
-        Ouça a pronúncia de cada exemplo, pratique com flashcards e quiz, e use sem internet.</p>
+        <p class="kicker">Guia de estudo · ${escapar(CURSO.idioma[0].toUpperCase() + CURSO.idioma.slice(1))}</p>
+        <h1>${escapar(CURSO.chamada)}</h1>
+        <p>${escapar(CURSO.descricao)}</p>
         <div class="acoes">
-          <a class="botao" href="#/secao/${proxima.id}">${estudadas.size ? 'Continuar: ' + escapar(proxima.titulo) : 'Começar pelo capítulo 1'}</a>
-          <a class="botao secundario" href="#/praticar">Praticar</a>
-          <a class="botao secundario" href="#/baixar">Baixar / instalar</a>
+          <a class="botao" href="${CURSO.raiz}/secao/${proxima.id}">${estudadas.size ? 'Continuar: ' + escapar(proxima.titulo) : 'Começar pelo capítulo 1'}</a>
+          <a class="botao secundario" href="${CURSO.raiz}/praticar">Praticar</a>
+          <a class="botao secundario" href="${CURSO.raiz}/baixar">Baixar / instalar</a>
         </div>
       </section>
       <div class="resumo-progresso">
@@ -254,7 +280,7 @@
       <div class="grade-secoes">
         ${secoes
           .map(
-            (s) => `<a class="cartao-secao" href="#/secao/${s.id}">
+            (s) => `<a class="cartao-secao" href="${CURSO.raiz}/secao/${s.id}">
               <div class="topo-cartao"><span class="selo">${doisDigitos(s.numero)}</span>${
                 estudadas.has(s.id) ? `<span class="ok">✓ concluído${notas[s.id] ? ` · ${notas[s.id].acertos}/${notas[s.id].total}` : ''}</span>` : ''
               }</div>
@@ -265,7 +291,7 @@
           .join('')}
       </div>
       ${rodape()}`;
-    document.title = CONFIG.nome + ' — conectores, regras e vocabulário';
+    document.title = CURSO.nome + ' — conectores, regras e vocabulário';
   }
 
   function paginaSecao(id) {
@@ -279,7 +305,7 @@
     const temExercicios = Exercicios.tem(s.id);
     const nota = Exercicios.notas()[s.id];
     const textoNota = nota ? `melhor nota ${nota.acertos}/${nota.total}` : '';
-    const botaoExercicios = `<a class="botao" href="#/exercicios/${s.id}">📝 ${feita ? 'Refazer os exercícios' : 'Fazer os exercícios'}</a>`;
+    const botaoExercicios = `<a class="botao" href="${CURSO.raiz}/exercicios/${s.id}">📝 ${feita ? 'Refazer os exercícios' : 'Fazer os exercícios'}</a>`;
     const situacao = temExercicios
       ? `${botaoExercicios}${feita ? `<span class="ok">✓ Concluído${textoNota ? ' · ' + textoNota : ''}</span>` : textoNota ? `<span class="suave">${textoNota}</span>` : ''}`
       : `<button type="button" class="botao secundario marcar" aria-pressed="${feita}">${feita ? '✓ Concluído' : 'Marcar como concluído'}</button>`;
@@ -294,8 +320,8 @@
             ${situacao}
             ${
               baralhos.length > 2
-                ? `<a class="botao secundario" href="#/praticar/capitulo/${s.id}">🃏 Praticar este capítulo (${baralhos.length} baralhos)</a>`
-                : baralhos.map((b) => `<a class="botao secundario" href="#/praticar/${b.id}/cartoes">🃏 Praticar: ${escapar(b.nome)}</a>`).join('')
+                ? `<a class="botao secundario" href="${CURSO.raiz}/praticar/capitulo/${s.id}">🃏 Praticar este capítulo (${baralhos.length} baralhos)</a>`
+                : baralhos.map((b) => `<a class="botao secundario" href="${CURSO.raiz}/praticar/${b.id}/cartoes">🃏 Praticar: ${escapar(b.nome)}</a>`).join('')
             }
           </div>
         </header>
@@ -310,15 +336,15 @@
             : ''
         }
         <nav class="paginacao" aria-label="Capítulos vizinhos">
-          ${anterior ? `<a href="#/secao/${anterior.id}"><small>← Anterior</small>${escapar(anterior.titulo)}</a>` : '<span></span>'}
-          ${proxima ? `<a href="#/secao/${proxima.id}" style="text-align:right"><small>Próximo →</small>${escapar(proxima.titulo)}</a>` : '<span></span>'}
+          ${anterior ? `<a href="${CURSO.raiz}/secao/${anterior.id}"><small>← Anterior</small>${escapar(anterior.titulo)}</a>` : '<span></span>'}
+          ${proxima ? `<a href="${CURSO.raiz}/secao/${proxima.id}" style="text-align:right"><small>Próximo →</small>${escapar(proxima.titulo)}</a>` : '<span></span>'}
         </nav>
       </article>`;
     main.querySelector('.marcar')?.addEventListener('click', () => {
       alternarEstudada(s.id);
       paginaSecao(s.id);
     });
-    document.title = `${s.titulo} — ${CONFIG.nome}`;
+    document.title = `${s.titulo} — ${CURSO.nome}`;
   }
 
   function paginaExercicios(id) {
@@ -328,11 +354,11 @@
     Exercicios.renderizar(main, s, secoes[indice + 1], { formatar, escapar }, (idConcluido) => {
       if (!estudadas.has(idConcluido)) {
         estudadas.add(idConcluido);
-        armazenamento.gravar('ie-estudadas', [...estudadas]);
+        armazenamento.gravar(CURSO.chave('estudadas'), [...estudadas]);
       }
       montarLateral();
     });
-    document.title = `Exercícios: ${s.titulo} — ${CONFIG.nome}`;
+    document.title = `Exercícios: ${s.titulo} — ${CURSO.nome}`;
   }
 
   /* busca em todo o conteúdo: tabelas, notas, listas e exemplos */
@@ -380,7 +406,7 @@
         .slice(0, limite)
         .map(
           (i) => `<div class="resultado">
-            <a href="#/secao/${i.secao.id}">${doisDigitos(i.secao.numero)} · ${escapar(i.secao.titulo)}${i.titulo ? ' › ' + escapar(i.titulo) : ''}</a>
+            <a href="${CURSO.raiz}/secao/${i.secao.id}">${doisDigitos(i.secao.numero)} · ${escapar(i.secao.titulo)}${i.titulo ? ' › ' + escapar(i.titulo) : ''}</a>
             <div class="linha">${
               i.html ||
               i.celulas
@@ -394,7 +420,7 @@
           </div>`
         )
         .join('')}`;
-    document.title = `Busca — ${CONFIG.nome}`;
+    document.title = `Busca — ${CURSO.nome}`;
   }
 
   let pedidoInstalacao = null;
@@ -411,7 +437,7 @@
     const velocidade = armazenamento.ler('ie-velocidade', 0.9);
     main.innerHTML = `
       <h1>Baixar e instalar</h1>
-      <p class="intro">Três jeitos de estudar sem depender da internet.</p>
+      <p class="intro">Para estudar sem depender da internet. O aplicativo e o .zip já vêm com todos os idiomas.</p>
       <div class="grade-2">
         <section class="caixa">
           <h3>📱 Instalar como aplicativo</h3>
@@ -424,11 +450,15 @@
           </ul>
           <p class="suave">${offline ? '✓ Este site já está salvo neste aparelho e abre sem internet.' : location.protocol === 'file:' ? 'Você está usando a versão baixada: ela já funciona sem internet.' : 'Depois da primeira visita, o site fica salvo e abre sem internet.'}</p>
         </section>
-        <section class="caixa">
-          <h3>📄 Guia em PDF</h3>
-          <p>O material completo para imprimir ou ler no leitor de PDF.</p>
-          <a class="botao" href="assets/guia-ingles.pdf" download>Baixar o PDF</a>
-        </section>
+        ${
+          CURSO.pdf
+            ? `<section class="caixa">
+                <h3>📄 Guia em PDF</h3>
+                <p>O material completo para imprimir ou ler no leitor de PDF.</p>
+                <a class="botao" href="${escapar(CURSO.pdf)}" download>Baixar o PDF</a>
+              </section>`
+            : ''
+        }
         <section class="caixa">
           <h3>🗂️ Site inteiro (.zip)</h3>
           <p>Baixe, descompacte e abra o arquivo <strong>index.html</strong>. Funciona sem internet e sem instalar nada.</p>
@@ -439,10 +469,10 @@
           <label>Velocidade da voz
             <input id="velocidade" type="range" min="0.6" max="1.2" step="0.1" value="${velocidade}">
             <output id="velocidade-valor">${velocidade}x</output>
-            ${botaoOuvir('This is how the voice sounds.')}
+            ${botaoOuvir(CURSO.fraseVoz)}
           </label>
-          ${temVoz ? '' : '<p class="suave">Este navegador não tem voz em inglês disponível.</p>'}
-          <p><button id="zerar" class="botao secundario" type="button">Apagar meu progresso</button></p>
+          ${temVoz ? '' : `<p class="suave">Este navegador não tem voz em ${CURSO.idioma} disponível.</p>`}
+          <p><button id="zerar" class="botao secundario" type="button">Apagar meu progresso em ${CURSO.idioma}</button></p>
         </section>
       </div>
       ${rodape()}`;
@@ -460,24 +490,24 @@
       document.getElementById('velocidade-valor').textContent = faixa.value + 'x';
     });
     document.getElementById('zerar').addEventListener('click', () => {
-      if (!confirm('Apagar os capítulos concluídos, as notas dos exercícios e o progresso dos flashcards?')) return;
+      if (!confirm(`Apagar os capítulos concluídos, as notas dos exercícios e o progresso dos flashcards do curso de ${CURSO.idioma}?`)) return;
       estudadas.clear();
-      armazenamento.gravar('ie-estudadas', []);
+      armazenamento.gravar(CURSO.chave('estudadas'), []);
       Praticar.zerar();
       Exercicios.zerar();
       montarLateral();
       paginaBaixar();
     });
-    document.title = `Baixar e instalar — ${CONFIG.nome}`;
+    document.title = `Baixar e instalar — ${CURSO.nome}`;
   }
 
   function paginaNaoEncontrada() {
-    main.innerHTML = `<h1>Página não encontrada</h1><p><a href="#/">Voltar ao início</a></p>`;
+    main.innerHTML = `<h1>Página não encontrada</h1><p><a href="${CURSO.raiz}/">Voltar ao início</a></p>`;
   }
 
   function rodape() {
     return `<footer class="rodape">
-      ${escapar(CONFIG.nome)} · conteúdo explicado em português.
+      ${escapar(CURSO.nome)} · conteúdo explicado em português.
       ${CONFIG.repositorio ? `<a href="${escapar(CONFIG.repositorio)}">Código no GitHub</a>.` : ''}
     </footer>`;
   }
@@ -485,13 +515,15 @@
   /* ------------------------------------------------------------------ rotas */
   function rotear() {
     const partes = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    if (partes[0] === CURSO.id) partes.shift();
+    montarIdiomas(partes[0]);
     if (partes[0] !== 'busca' && campoBusca.value) campoBusca.value = '';
     if (!partes.length) paginaInicio();
     else if (partes[0] === 'secao') paginaSecao(partes[1]);
     else if (partes[0] === 'exercicios') paginaExercicios(partes[1]);
     else if (partes[0] === 'praticar') {
       Praticar.renderizar(main, partes.slice(1), { formatar, escapar, botaoOuvir, falar });
-      document.title = `Praticar — ${CONFIG.nome}`;
+      document.title = `Praticar — ${CURSO.nome}`;
     } else if (partes[0] === 'baixar') paginaBaixar();
     else if (partes[0] === 'busca') paginaBusca(decodeURIComponent(partes.slice(1).join('/')));
     else paginaNaoEncontrada();
@@ -500,9 +532,15 @@
 
   window.addEventListener('hashchange', () => {
     if (temVoz) speechSynthesis.cancel();
+    if (cursoDoEndereco() !== CURSO.id) {
+      // outro idioma: recarrega para montar tudo com o conteúdo e o progresso do outro curso
+      window.scrollTo(0, 0);
+      location.reload();
+      return;
+    }
     rotear();
     fecharMenu();
-    if (!location.hash.startsWith('#/busca')) {
+    if (!location.hash.startsWith(CURSO.raiz + '/busca')) {
       window.scrollTo(0, 0);
       main.focus({ preventScroll: true });
     }
@@ -513,8 +551,8 @@
     clearTimeout(esperaBusca);
     esperaBusca = setTimeout(() => {
       const consulta = campoBusca.value;
-      const destino = consulta.trim() ? '#/busca/' + encodeURIComponent(consulta) : '#/';
-      if (location.hash.startsWith('#/busca')) {
+      const destino = CURSO.raiz + (consulta.trim() ? '/busca/' + encodeURIComponent(consulta) : '/');
+      if (location.hash.startsWith(CURSO.raiz + '/busca')) {
         history.replaceState(null, '', destino);
         rotear();
       } else {
@@ -532,7 +570,18 @@
     falar(botao.dataset.falar);
   });
 
-  document.querySelector('.marca span').textContent = CONFIG.nome;
+  /* o curso aberto dá o nome, o ícone e as cores do site */
+  if (!location.hash) history.replaceState(null, '', CURSO.raiz + '/');
+  try {
+    localStorage.setItem('ie-curso', CURSO.id);
+  } catch (e) {
+    /* sem armazenamento: na próxima visita abre o curso padrão */
+  }
+  document.documentElement.dataset.curso = CURSO.id;
+  document.querySelector('.marca').href = CURSO.raiz + '/';
+  document.querySelector('.marca img').src = CURSO.icone;
+  document.querySelector('.marca span').textContent = CURSO.nome;
+  document.querySelector('link[rel="icon"]').href = CURSO.icone;
   rotear();
 
   /* salva o site no aparelho para funcionar offline (só quando publicado em http/https) */

@@ -123,6 +123,10 @@ strong { font-weight: 700; }
 }
 .icone-btn:hover { background: var(--superficie-2); }
 .menu-btn { display: none; }
+.idiomas { flex: none; }
+.idiomas a { padding: 4px 10px; }
+.idiomas a[aria-current='true'] { background: var(--destaque); color: #fff; }
+.fundo-menu { display: none; }
 
 /* ===================================================================== Layout */
 .layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: calc(100vh - var(--topo)); }
@@ -180,6 +184,8 @@ main { padding: 28px clamp(16px, 4vw, 48px) 64px; max-width: 980px; width: 100%;
   border-radius: 18px; padding: clamp(24px, 5vw, 44px); color: #fff;
   background: linear-gradient(140deg, #0f3d5e 0%, #1b6a8a 55%, #2a9d8f 100%);
 }
+:root[data-curso='es'] .hero { background: linear-gradient(140deg, #6b1d2a 0%, #b23a2e 55%, #c9701f 100%); }
+:root[data-curso='es'] .hero .botao:not(.secundario) { color: #6b1d2a; }
 .hero .kicker { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.75rem; opacity: 0.85; margin: 0 0 8px; }
 .hero p { max-width: 620px; opacity: 0.95; }
 .hero .botao { background: #fff; color: #0f3d5e; }
@@ -377,11 +383,19 @@ td .en em, .exemplos .en { font-style: italic; }
     transform: translateX(-105%); transition: transform 0.25s; box-shadow: var(--sombra);
   }
   body.menu-aberto .lateral { transform: none; }
+  body.menu-aberto { overflow: hidden; }
+  /* fundo escuro atrás do menu; o cursor faz o iPhone tratar o toque nele como clique */
+  body.menu-aberto .fundo-menu {
+    display: block; position: fixed; inset: var(--topo) 0 0; z-index: 20;
+    background: rgba(10, 16, 24, 0.5); cursor: pointer;
+  }
   .marca span { display: none; }
 }
 
 @media (max-width: 640px) {
-  .busca { max-width: none; }
+  .topo { gap: 8px; padding: 0 10px; }
+  .idiomas a { padding: 4px 7px; font-size: 0.82rem; }
+  .busca { max-width: none; min-width: 0; }
   /* tabelas com 3+ colunas viram cartões empilhados */
   .empilhar table, .empilhar tbody, .empilhar tr, .empilhar td { display: block; width: 100%; }
   .empilhar thead { display: none; }

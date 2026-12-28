@@ -22,20 +22,29 @@ window.Exercicios = (function () {
     String(texto || '')
       .toLowerCase()
       .replace(/[’‘`´]/g, "'")
-      .replace(/[.!?]+$/, '')
+      .replace(/^[¿¡]+|[.!?]+$/g, '')
       .replace(/\s+/g, ' ')
       .trim();
+
+  /* tira acentos e trema, mas não o til: em espanhol, "ano" e "año" são palavras diferentes */
+  const semAcento = (texto) => limpar(texto).normalize('NFD').replace(/[\u0300-\u0302\u0308]/g, '').normalize('NFC');
+
+  /* a resposta esperada que só difere da digitada por um acento (ou null) */
+  function faltouAcento(questao, resposta) {
+    if (questao.tipo !== 'completar' || questao.respostas.some((r) => limpar(r) === limpar(resposta))) return null;
+    return questao.respostas.find((r) => semAcento(r) === semAcento(resposta)) || null;
+  }
 
   function acertou(questao, resposta) {
     if (resposta === null || resposta === undefined) return false;
     if (questao.tipo === 'escolha') return resposta === 0; // a 1ª opção é sempre a certa
-    return questao.respostas.some((r) => limpar(r) === limpar(resposta));
+    return questao.respostas.some((r) => semAcento(r) === semAcento(resposta));
   }
 
   /* ------------------------------------------------------------------ notas salvas */
   function notas() {
     try {
-      return JSON.parse(localStorage.getItem('ie-notas')) || {};
+      return JSON.parse(localStorage.getItem(CURSO.chave('notas'))) || {};
     } catch (e) {
       return {};
     }
@@ -44,7 +53,7 @@ window.Exercicios = (function () {
     const todas = notas();
     if (!todas[id] || acertos > todas[id].acertos) todas[id] = { acertos, total };
     try {
-      localStorage.setItem('ie-notas', JSON.stringify(todas));
+      localStorage.setItem(CURSO.chave('notas'), JSON.stringify(todas));
     } catch (e) {
       /* sem armazenamento: a nota vale só nesta visita */
     }
@@ -92,8 +101,9 @@ window.Exercicios = (function () {
     let retorno = '';
     if (corrigido) {
       const certa = q.tipo === 'escolha' ? q.opcoes[0] : q.respostas[0];
+      const acento = certo && faltouAcento(q, resposta);
       retorno = certo
-        ? `<p class="feedback ok">✓ Certo! ${u.formatar(q.explicacao || '')}</p>`
+        ? `<p class="feedback ok">✓ Certo! ${acento ? `Mas atenção ao acento: <strong>${u.escapar(acento)}</strong>. ` : ''}${u.formatar(q.explicacao || '')}</p>`
         : `<p class="feedback nao">✗ Resposta certa: <strong>${u.formatar(certa)}</strong>. ${u.formatar(q.explicacao || '')}</p>`;
     }
     const status = corrigido ? (certo ? ' certa' : ' errada') : '';
@@ -103,7 +113,7 @@ window.Exercicios = (function () {
   function renderizar(main, secao, proxima, u, aoConcluir) {
     const lista = (GUIA.exercicios && GUIA.exercicios[secao.id]) || [];
     if (!lista.length) {
-      main.innerHTML = `<p><a href="#/secao/${secao.id}">← Voltar ao capítulo</a></p><h1>Este capítulo ainda não tem exercícios.</h1>`;
+      main.innerHTML = `<p><a href="${CURSO.raiz}/secao/${secao.id}">← Voltar ao capítulo</a></p><h1>Este capítulo ainda não tem exercícios.</h1>`;
       return;
     }
     if (!estado || estado.id !== secao.id) estado = novoEstado(secao.id, lista);
@@ -121,14 +131,14 @@ window.Exercicios = (function () {
           }</p>
           <p class="acoes" style="justify-content:center">
             <button class="botao${passou ? ' secundario' : ''}" type="button" data-acao="refazer">Refazer os exercícios</button>
-            <a class="botao secundario" href="#/secao/${secao.id}">Rever o capítulo</a>
-            ${passou && proxima ? `<a class="botao" href="#/secao/${proxima.id}">Próximo capítulo →</a>` : ''}
+            <a class="botao secundario" href="${CURSO.raiz}/secao/${secao.id}">Rever o capítulo</a>
+            ${passou && proxima ? `<a class="botao" href="${CURSO.raiz}/secao/${proxima.id}">Próximo capítulo →</a>` : ''}
           </p>
         </div>`
       : `<p class="aviso-ex" role="alert"></p><p class="acoes"><button class="botao" type="submit">Corrigir</button></p>`;
 
     main.innerHTML = `
-      <p><a href="#/secao/${secao.id}">← Voltar ao capítulo</a></p>
+      <p><a href="${CURSO.raiz}/secao/${secao.id}">← Voltar ao capítulo</a></p>
       <header class="secao-topo">
         <span class="selo">${String(secao.numero).padStart(2, '0')}</span>
         <h1>Exercícios: ${u.escapar(secao.titulo)}</h1>
@@ -185,7 +195,7 @@ window.Exercicios = (function () {
     zerar() {
       estado = null;
       try {
-        localStorage.removeItem('ie-notas');
+        localStorage.removeItem(CURSO.chave('notas'));
       } catch (e) {
         /* nada a fazer */
       }

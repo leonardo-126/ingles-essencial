@@ -46,7 +46,7 @@ window.Praticar = (function () {
   /* ------------------------------------------------------------------ o que a pessoa já sabe */
   function lerSabidos() {
     try {
-      return JSON.parse(localStorage.getItem('ie-sei')) || {};
+      return JSON.parse(localStorage.getItem(CURSO.chave('sei'))) || {};
     } catch (e) {
       return {};
     }
@@ -59,7 +59,7 @@ window.Praticar = (function () {
     else conjunto.delete(cartao.frente);
     sabidos[baralho.id] = [...conjunto];
     try {
-      localStorage.setItem('ie-sei', JSON.stringify(sabidos));
+      localStorage.setItem(CURSO.chave('sei'), JSON.stringify(sabidos));
     } catch (e) {
       /* sem armazenamento: segue sem salvar */
     }
@@ -81,10 +81,10 @@ window.Praticar = (function () {
 
   function cabecalho(baralho, modo) {
     const aba = (m, rotulo) =>
-      `<a href="#/praticar/${baralho.id}/${m}"${m === modo ? ' aria-current="page"' : ''}>${rotulo}</a>`;
-    return `<p><a href="#/praticar">← Todos os baralhos</a></p>
+      `<a href="${CURSO.raiz}/praticar/${baralho.id}/${m}"${m === modo ? ' aria-current="page"' : ''}>${rotulo}</a>`;
+    return `<p><a href="${CURSO.raiz}/praticar">← Todos os baralhos</a></p>
       <h1>${u.escapar(baralho.nome)}</h1>
-      <p class="suave">Capítulo ${baralho.secao.numero}: <a href="#/secao/${baralho.secao.id}">${u.escapar(baralho.secao.titulo)}</a></p>
+      <p class="suave">Capítulo ${baralho.secao.numero}: <a href="${CURSO.raiz}/secao/${baralho.secao.id}">${u.escapar(baralho.secao.titulo)}</a></p>
       <nav class="abas" aria-label="Modo de estudo">${aba('cartoes', 'Flashcards')}${aba('quiz', 'Quiz')}</nav>`;
   }
 
@@ -92,7 +92,7 @@ window.Praticar = (function () {
     const secao = idSecao && GUIA.secoes.find((s) => s.id === idSecao);
     const lista = secao ? baralhos.filter((b) => b.secao.id === idSecao) : baralhos;
     main.innerHTML = `
-      ${secao ? '<p><a href="#/praticar">← Todos os baralhos</a></p>' : ''}
+      ${secao ? `<p><a href="${CURSO.raiz}/praticar">← Todos os baralhos</a></p>` : ''}
       <h1>${secao ? 'Praticar: ' + u.escapar(secao.titulo) : 'Praticar'}</h1>
       <p class="intro">Escolha um baralho. Nos <strong>flashcards</strong> você vira o cartão e diz se já sabe;
       no <strong>quiz</strong> responde 10 perguntas de múltipla escolha. Seu progresso fica salvo neste aparelho.</p>
@@ -107,8 +107,8 @@ window.Praticar = (function () {
               <div class="barra" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
               <span class="suave">${sei} de ${b.cartoes.length} já sei</span>
               <div class="acoes">
-                <a class="botao" href="#/praticar/${b.id}/cartoes">Flashcards</a>
-                <a class="botao secundario" href="#/praticar/${b.id}/quiz">Quiz</a>
+                <a class="botao" href="${CURSO.raiz}/praticar/${b.id}/cartoes">Flashcards</a>
+                <a class="botao secundario" href="${CURSO.raiz}/praticar/${b.id}/quiz">Quiz</a>
               </div>
             </section>`;
           })
@@ -134,13 +134,13 @@ window.Praticar = (function () {
         <p>Você já sabe todos os ${total} cartões deste baralho.</p>
         <p class="acoes" style="justify-content:center">
           <button class="botao" data-acao="revisar">Revisar todos</button>
-          <a class="botao secundario" href="#/praticar/${baralho.id}/quiz">Fazer o quiz</a></p></div>`;
+          <a class="botao secundario" href="${CURSO.raiz}/praticar/${baralho.id}/quiz">Fazer o quiz</a></p></div>`;
     } else if (flash.pos >= flash.ordem.length) {
       corpo = `<div class="caixa placar"><p class="nota-final">${sei} / ${total}</p>
         <p>Fim da rodada! Esses são os cartões que você já sabe neste baralho.</p>
         <p class="acoes" style="justify-content:center">
           <button class="botao" data-acao="recomecar">Nova rodada</button>
-          <a class="botao secundario" href="#/praticar/${baralho.id}/quiz">Fazer o quiz</a></p></div>`;
+          <a class="botao secundario" href="${CURSO.raiz}/praticar/${baralho.id}/quiz">Fazer o quiz</a></p></div>`;
     } else {
       const cartao = baralho.cartoes[flash.ordem[flash.pos]];
       const ladoIngles = `<div><span class="grande">${u.formatar(cartao.frente)}</span>${cartao.frenteIngles ? u.botaoOuvir(cartao.frente) : ''}</div>`;
@@ -172,7 +172,7 @@ window.Praticar = (function () {
         ${corpo}
         <div class="flash-opcoes">
           <label><input type="checkbox" data-opcao="pendentes"${flash.soPendentes ? ' checked' : ''}> Só os que ainda não sei</label>
-          <button class="botao secundario" type="button" data-acao="inverter">${flash.inverter ? 'Mostrar inglês primeiro' : 'Mostrar português primeiro'}</button>
+          <button class="botao secundario" type="button" data-acao="inverter">${flash.inverter ? `Mostrar ${CURSO.idioma} primeiro` : 'Mostrar português primeiro'}</button>
           <button class="botao secundario" type="button" data-acao="embaralhar">Embaralhar</button>
         </div>
         <p class="contador">Atalhos: espaço vira · → já sei · ← ainda não sei</p>
@@ -269,13 +269,13 @@ window.Praticar = (function () {
           }
           <p class="acoes" style="justify-content:center">
             <button class="botao" type="button" data-acao="refazer">Novo quiz</button>
-            <a class="botao secundario" href="#/praticar/${baralho.id}/cartoes">Estudar com flashcards</a>
+            <a class="botao secundario" href="${CURSO.raiz}/praticar/${baralho.id}/cartoes">Estudar com flashcards</a>
           </p>
         </div>`;
     } else {
       const p = quiz.perguntas[quiz.pos];
       const enunciado = quiz.inverter
-        ? `Como se diz em inglês: <span class="grande">${u.formatar(p.cartao.verso)}</span>`
+        ? `Como se diz em ${CURSO.idioma}: <span class="grande">${u.formatar(p.cartao.verso)}</span>`
         : `${u.escapar(baralho.pergunta)}: <span class="grande">${u.formatar(p.cartao.frente)}${p.cartao.frenteIngles ? u.botaoOuvir(p.cartao.frente) : ''}</span>`;
       corpo = `
         <p class="contador">Pergunta ${quiz.pos + 1} de ${quiz.perguntas.length} · ${quiz.acertos} acerto(s)</p>
@@ -299,7 +299,7 @@ window.Praticar = (function () {
       <div class="quiz">
         ${corpo}
         <div class="flash-opcoes">
-          <button class="botao secundario" type="button" data-acao="inverter">${quiz.inverter ? 'Perguntar em inglês' : 'Perguntar em português'}</button>
+          <button class="botao secundario" type="button" data-acao="inverter">${quiz.inverter ? `Perguntar em ${CURSO.idioma}` : 'Perguntar em português'}</button>
         </div>
       </div>`;
 
@@ -338,7 +338,7 @@ window.Praticar = (function () {
   /* um único ouvinte de teclado, que muda conforme a página aberta */
   let teclas = null;
   document.addEventListener('keydown', (evento) => {
-    if (teclas && location.hash.startsWith('#/praticar/')) teclas(evento);
+    if (teclas && location.hash.startsWith(CURSO.raiz + '/praticar/')) teclas(evento);
   });
 
   return {
@@ -353,7 +353,7 @@ window.Praticar = (function () {
       flash = null;
       quiz = null;
       try {
-        localStorage.removeItem('ie-sei');
+        localStorage.removeItem(CURSO.chave('sei'));
       } catch (e) {
         /* nada a fazer */
       }
