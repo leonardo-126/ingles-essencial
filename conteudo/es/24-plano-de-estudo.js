@@ -9,7 +9,7 @@ secao({
     lista([
       '**Foque nas diferenças:** heterogenéricos (*la leche*), falsos cognatos (*oficina*), *gustar*, *ir a* e pronomes. É onde estão quase todos os erros.',
       '**Aprenda com o artigo:** nunca decore *viaje*, decore ***el** viaje*.',
-      '**Repetição espaçada:** use os flashcards da aba **Praticar**. Revise 1 dia, 3 dias, 7 dias e 30 dias depois.',
+      '**Repetição espaçada:** use os flashcards da aba **Praticar**. A **Revisão de hoje**, no menu, traz cada palavra de volta 1, 3, 7 e 30 dias depois.',
       '**Aprenda em blocos:** *echar de menos, tener ganas de, darse cuenta de*.',
       '**Fale devagar no começo:** a pressa puxa o português. Vogais limpas valem mais que velocidade.',
       '**Shadowing:** ouça um trecho curto e repita imitando entonação e ritmo. Use o botão 🔊 dos exemplos deste site.',

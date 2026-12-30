@@ -5,7 +5,7 @@
  * (v1 → v2 …). Assim quem já instalou recebe a versão nova.
  * Ao criar um arquivo novo em conteudo/ ou exercicios/, inclua também na lista ARQUIVOS.
  */
-const VERSAO = 'ingles-essencial-v7';
+const VERSAO = 'ingles-essencial-v8';
 
 const ARQUIVOS = [
   './',
@@ -41,6 +41,7 @@ const ARQUIVOS = [
   'conteudo/22-possessivo-contracoes-maiusculas.js',
   'conteudo/23-pronuncia.js',
   'conteudo/24-plano-de-estudo.js',
+  'conteudo/25-dialogos.js',
   'exercicios/01-conectores.js',
   'exercicios/02-verbo-to-be.js',
   'exercicios/03-tempos-verbais.js',
@@ -65,6 +66,7 @@ const ARQUIVOS = [
   'exercicios/22-possessivo-contracoes-maiusculas.js',
   'exercicios/23-pronuncia.js',
   'exercicios/24-plano-de-estudo.js',
+  'exercicios/25-dialogos.js',
   'conteudo/es/01-conectores.js',
   'conteudo/es/02-ser-estar-haber.js',
   'conteudo/es/03-tempos-verbais.js',
@@ -89,6 +91,7 @@ const ARQUIVOS = [
   'conteudo/es/22-acentuacao-ortografia.js',
   'conteudo/es/23-pronuncia.js',
   'conteudo/es/24-plano-de-estudo.js',
+  'conteudo/es/25-dialogos.js',
   'exercicios/es/01-conectores.js',
   'exercicios/es/02-ser-estar-haber.js',
   'exercicios/es/03-tempos-verbais.js',
@@ -113,6 +116,7 @@ const ARQUIVOS = [
   'exercicios/es/22-acentuacao-ortografia.js',
   'exercicios/es/23-pronuncia.js',
   'exercicios/es/24-plano-de-estudo.js',
+  'exercicios/es/25-dialogos.js',
   'icons/favicon.svg',
   'icons/favicon-es.svg',
   'icons/icon-192.png',

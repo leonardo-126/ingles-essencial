@@ -33,14 +33,18 @@ function raizDoCurso(id) {
   return id === CONFIG.cursoPadrao ? '#' : '#/' + id;
 }
 
+/* nome da chave no localStorage; o inglês mantém as chaves antigas para ninguém perder o progresso */
+function chaveDoCurso(id, nome) {
+  return id === 'en' ? 'ie-' + nome : `ie-${id}-${nome}`;
+}
+
 window.CURSO = (function () {
   const id = cursoDoEndereco();
   return {
     ...CONFIG.cursos[id],
     id,
     raiz: raizDoCurso(id),
-    // nome da chave no localStorage; o inglês mantém as chaves antigas para ninguém perder o progresso
-    chave: (nome) => (id === 'en' ? 'ie-' + nome : `ie-${id}-${nome}`),
+    chave: (nome) => chaveDoCurso(id, nome),
   };
 })();
 
@@ -138,6 +142,22 @@ function exemplos(texto) {
   };
 }
 
+/*
+ * Diálogo entre pessoas: uma fala por linha, no formato "quem fala | frase | tradução".
+ * Ganha um botão que lê a conversa inteira.
+ */
+function dialogo(titulo, contexto, texto) {
+  return {
+    tipo: 'dialogo',
+    titulo,
+    contexto,
+    falas: texto
+      .trim()
+      .split('\n')
+      .map((linha) => linha.split(' | ').map((campo) => campo.trim())),
+  };
+}
+
 /* Cartão de tempo verbal (afirmativa, negativa, interrogativa, uso, palavras-chave, exemplo). */
 function tempo(nome, campos) {
   return { tipo: 'tempo', nome, ...campos };
@@ -146,6 +166,36 @@ function tempo(nome, campos) {
 /* Exercício com resposta escondida. No texto, marque com **…** o que é a resposta. */
 function exercicio(enunciado, texto, resposta) {
   return { tipo: 'exercicio', enunciado, texto, resposta };
+}
+
+/* Texto em forma de endereço: "Comida e bebida" → "comida-e-bebida". */
+function paraId(texto) {
+  return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+/*
+ * Títulos de uma seção, com o endereço de cada um (#/secao/vocabulario/cores).
+ * Devolve { lista: [{ id, titulo }], doBloco: Map(bloco → título em que ele está) }.
+ * Usada pela página, pelo índice do capítulo e pela busca.
+ */
+function titulosDaSecao(s) {
+  const lista = [];
+  const doBloco = new Map();
+  const usados = new Set();
+  let atual = null;
+  for (const b of s.blocos) {
+    const titulo = b.tipo === 'subtitulo' ? b.texto : b.tipo === 'tempo' ? b.nome : b.titulo;
+    if (titulo) {
+      const base = paraId(titulo.replace(/^\d+\.\d+\s+/, '')) || 'parte';
+      let id = base;
+      for (let n = 2; usados.has(id); n++) id = `${base}-${n}`;
+      usados.add(id);
+      atual = { id, titulo };
+      lista.push(atual);
+    }
+    if (atual) doBloco.set(b, atual);
+  }
+  return { lista, doBloco };
 }
 
 /*

@@ -74,9 +74,13 @@
       .trim();
   }
 
-  function falar(texto) {
+  function falar(...textos) {
     if (!temVoz) return;
     speechSynthesis.cancel();
+    textos.forEach(porNaFila);
+  }
+
+  function porNaFila(texto) {
     const fala = new SpeechSynthesisUtterance(textoParaFala(texto));
     fala.lang = vozDoCurso ? vozDoCurso.lang.replace('_', '-') : CURSO.vozes[0];
     if (vozDoCurso) fala.voice = vozDoCurso;
@@ -119,10 +123,12 @@
   function montarLateral() {
     const rotaAtual = location.hash || CURSO.raiz + '/';
     const marcar = (href) => (rotaAtual === href || rotaAtual.startsWith(href + '/') ? ' aria-current="page"' : '');
+    const revisao = CURSO.raiz + '/praticar/revisao';
     lateral.innerHTML = `
       <div class="nav-topo">
         <a href="${CURSO.raiz}/"${rotaAtual === CURSO.raiz + '/' || rotaAtual === CURSO.raiz ? ' aria-current="page"' : ''}>🏠 Início</a>
-        <a href="${CURSO.raiz}/praticar"${marcar(CURSO.raiz + '/praticar')}>🃏 Praticar: flashcards e quiz</a>
+        <a href="${CURSO.raiz}/praticar"${rotaAtual === revisao ? '' : marcar(CURSO.raiz + '/praticar')}>🃏 Praticar: flashcards e quiz</a>
+        <a href="${revisao}"${marcar(revisao)}>🔁 Revisão de hoje <span class="contagem" data-revisar>${Praticar.paraRevisar() || ''}</span></a>
         <a href="${CURSO.raiz}/baixar"${marcar(CURSO.raiz + '/baixar')}>⬇️ Baixar e instalar</a>
       </div>
       <p class="nav-rotulo">Capítulos</p>
@@ -173,18 +179,18 @@
 
   /* ------------------------------------------------------------------ blocos de conteúdo */
   function celula(c, rotulo) {
-    const ingles = c.ingles ? `<span class="en">${formatar(c.texto)}</span>${botaoOuvir(c.texto)}` : `<span>${formatar(c.texto)}</span>`;
+    const ingles = c.ingles ? `<span class="en" lang="${CURSO.id}">${formatar(c.texto)}</span>${botaoOuvir(c.texto)}` : `<span>${formatar(c.texto)}</span>`;
     const traducao = c.traducao ? `<span class="trad">${formatar(c.traducao)}</span>` : '';
     return `<td data-rotulo="${escapar(rotulo)}">${ingles}${traducao}</td>`;
   }
 
-  function blocoTabela(b) {
-    const titulo = b.titulo ? `<h2>${escapar(b.titulo)}</h2>` : '';
+  function blocoTabela(b, id) {
+    const titulo = b.titulo ? `<h2${id}>${escapar(b.titulo)}</h2>` : '';
     if (b.grade) {
       return `${titulo}<ul class="grade-palavras">${b.linhas
         .map((linha) => {
           const [en, pt] = celulasDaLinha(b, linha);
-          return `<li><span class="en">${formatar(en.texto)}</span>${botaoOuvir(en.texto)}<span class="trad">${formatar(pt.texto)}</span></li>`;
+          return `<li><span class="en" lang="${CURSO.id}">${formatar(en.texto)}</span>${botaoOuvir(en.texto)}<span class="trad">${formatar(pt.texto)}</span></li>`;
         })
         .join('')}</ul>`;
     }
@@ -199,33 +205,50 @@
     </table></div>`;
   }
 
-  function blocoTempo(b) {
+  function blocoDialogo(b, id) {
+    return `<h2${id}>${escapar(b.titulo)}</h2>
+      <section class="dialogo">
+        <p class="suave">${formatar(b.contexto)}</p>
+        ${temVoz ? '<button class="botao secundario" type="button" data-falar-tudo>▶ Ouvir / parar a conversa</button>' : ''}
+        <ol>${b.falas
+          .map(
+            ([quem, frase, traducao]) => `<li><strong class="quem">${escapar(quem)}</strong>
+              <div><span class="en" lang="${CURSO.id}">${formatar(frase)}</span>${botaoOuvir(frase)}<span class="trad">${formatar(traducao)}</span></div></li>`
+          )
+          .join('')}</ol>
+      </section>`;
+  }
+
+  function blocoTempo(b, id) {
     const linha = (rotulo, valor) => `<dt>${rotulo}</dt><dd>${formatar(valor)}</dd>`;
-    return `<div class="tempo"><h3>${escapar(b.nome)}</h3><dl>
+    return `<div class="tempo"${id}><h3>${escapar(b.nome)}</h3><dl>
       ${linha('Afirmativa', b.afirmativa)}${linha('Negativa', b.negativa)}${linha('Interrogativa', b.interrogativa)}
       ${linha('Uso', b.uso)}${linha('Palavras-chave', b.palavras)}
-      <dt>Exemplo</dt><dd><span class="en"><em>${formatar(b.exemplo[0])}</em></span>${botaoOuvir(b.exemplo[0])}<span class="trad">${formatar(b.exemplo[1])}</span></dd>
+      <dt>Exemplo</dt><dd><span class="en" lang="${CURSO.id}"><em>${formatar(b.exemplo[0])}</em></span>${botaoOuvir(b.exemplo[0])}<span class="trad">${formatar(b.exemplo[1])}</span></dd>
     </dl></div>`;
   }
 
-  function renderizarBloco(b) {
+  function renderizarBloco(b, titulo) {
+    const id = titulo ? ` id="${titulo.id}"` : '';
     switch (b.tipo) {
       case 'tabela':
-        return blocoTabela(b);
+        return blocoTabela(b, id);
+      case 'dialogo':
+        return blocoDialogo(b, id);
       case 'nota':
         return `<aside class="nota nota-${b.estilo}"><strong>${b.rotulo}:</strong> ${formatar(b.texto)}</aside>`;
       case 'subtitulo':
-        return `<h2>${escapar(b.texto)}</h2>`;
+        return `<h2${id}>${escapar(b.texto)}</h2>`;
       case 'paragrafo':
         return `<p>${formatar(b.texto)}</p>`;
       case 'lista':
         return `<ul class="lista">${b.itens.map((i) => `<li>${formatar(i)}</li>`).join('')}</ul>`;
       case 'exemplos':
         return `<ul class="exemplos">${b.itens
-          .map(([en, pt]) => `<li><span class="en">${formatar(en)}</span>${botaoOuvir(en)}<span class="trad">${formatar(pt || '')}</span></li>`)
+          .map(([en, pt]) => `<li><span class="en" lang="${CURSO.id}">${formatar(en)}</span>${botaoOuvir(en)}<span class="trad">${formatar(pt || '')}</span></li>`)
           .join('')}</ul>`;
       case 'tempo':
-        return blocoTempo(b);
+        return blocoTempo(b, id);
       case 'exercicio':
         return `<section class="exercicio"><h2>${formatar(b.enunciado)}</h2>
           <blockquote>${formatar(semMarcas(b.texto))} ${botaoOuvir(b.texto)}</blockquote>
@@ -236,7 +259,7 @@
     }
   }
 
-  function renderizarBlocos(blocos) {
+  function renderizarBlocos(blocos, titulos) {
     // cartões de tempo verbal seguidos ficam lado a lado numa grade
     let html = '';
     let tempos = [];
@@ -246,18 +269,27 @@
     };
     for (const b of blocos) {
       if (b.tipo === 'tempo') {
-        tempos.push(renderizarBloco(b));
+        tempos.push(renderizarBloco(b, titulos.doBloco.get(b)));
         continue;
       }
       fecharTempos();
-      html += renderizarBloco(b);
+      html += renderizarBloco(b, titulos.doBloco.get(b));
     }
     fecharTempos();
     return html;
   }
 
+  /* índice "Neste capítulo": só vale a pena quando há vários títulos */
+  function indiceDoCapitulo(s, titulos) {
+    if (titulos.lista.length < 4) return '';
+    return `<details class="indice"${titulos.lista.length <= 8 ? ' open' : ''}><summary>Neste capítulo (${titulos.lista.length} partes)</summary>
+      <ul>${titulos.lista.map((t) => `<li><a href="${CURSO.raiz}/secao/${s.id}/${t.id}">${escapar(t.titulo)}</a></li>`).join('')}</ul>
+    </details>`;
+  }
+
   /* ------------------------------------------------------------------ páginas */
   function paginaInicio() {
+    const revisar = Praticar.paraRevisar();
     const proxima = secoes.find((s) => !estudadas.has(s.id)) || secoes[0];
     const pct = Math.round((estudadas.size / secoes.length) * 100);
     const notas = Exercicios.notas();
@@ -272,6 +304,15 @@
           <a class="botao secundario" href="${CURSO.raiz}/baixar">Baixar / instalar</a>
         </div>
       </section>
+      ${
+        revisar
+          ? `<section class="caixa convite-ex">
+              <div><h3>🔁 Revisão de hoje</h3>
+              <p class="suave">${revisar === 1 ? '1 cartão espera' : revisar + ' cartões esperam'} por você. Rever no dia certo é o que faz a palavra ficar.</p></div>
+              <a class="botao" href="${CURSO.raiz}/praticar/revisao">Revisar agora</a>
+            </section>`
+          : ''
+      }
       <div class="resumo-progresso">
         <span class="suave">${estudadas.size} de ${secoes.length} capítulos concluídos (${pct}%) — conclua um capítulo acertando os exercícios dele.</span>
         <div class="barra" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
@@ -298,6 +339,7 @@
     const indice = secoes.findIndex((s) => s.id === id);
     if (indice < 0) return paginaNaoEncontrada();
     const s = secoes[indice];
+    const titulos = titulosDaSecao(s);
     const anterior = secoes[indice - 1];
     const proxima = secoes[indice + 1];
     const baralhos = Praticar.baralhosDaSecao(s.id);
@@ -325,7 +367,8 @@
             }
           </div>
         </header>
-        ${renderizarBlocos(s.blocos)}
+        ${indiceDoCapitulo(s, titulos)}
+        ${renderizarBlocos(s.blocos, titulos)}
         ${
           temExercicios
             ? `<section class="caixa convite-ex">
@@ -365,23 +408,36 @@
   function indiceDeBusca() {
     const itens = [];
     for (const s of secoes) {
+      const titulos = titulosDaSecao(s);
+      const incluir = (b, item) => itens.push({ secao: s, titulo: titulos.doBloco.get(b), chave: '', ...item });
+      const doTitulo = (texto, titulo, resumo) =>
+        itens.push({
+          secao: s,
+          titulo,
+          chave: normalizar(texto),
+          html: `<strong>${escapar(texto)}</strong>${resumo ? ` <span class="suave">— ${escapar(resumo)}</span>` : ''}`,
+          texto: normalizar(texto + ' ' + (resumo || '')),
+        });
+      doTitulo(s.titulo, null, s.resumo);
+      titulos.lista.forEach((t) => doTitulo(t.titulo.replace(/^\d+\.\d+\s+/, ''), t));
       for (const b of s.blocos) {
         if (b.tipo === 'tabela') {
           for (const linha of b.linhas) {
             const celulas = celulasDaLinha(b, linha);
-            itens.push({ secao: s, titulo: b.titulo, celulas, texto: normalizar(linha.join(' ')) });
+            incluir(b, { celulas, chave: normalizar(linha[0]), texto: normalizar(linha.join(' ')) });
           }
         } else if (b.tipo === 'nota' || b.tipo === 'paragrafo') {
-          itens.push({ secao: s, titulo: b.rotulo || '', html: formatar(b.texto), texto: normalizar(b.texto) });
+          incluir(b, { html: (b.rotulo ? `<strong>${b.rotulo}:</strong> ` : '') + formatar(b.texto), texto: normalizar(b.texto) });
         } else if (b.tipo === 'lista') {
-          b.itens.forEach((i) => itens.push({ secao: s, titulo: '', html: formatar(i), texto: normalizar(i) }));
-        } else if (b.tipo === 'exemplos') {
-          b.itens.forEach(([en, pt]) =>
-            itens.push({ secao: s, titulo: '', celulas: [{ texto: en, traducao: pt, ingles: true }], texto: normalizar(en + ' ' + pt) })
+          b.itens.forEach((i) => incluir(b, { html: formatar(i), texto: normalizar(i) }));
+        } else if (b.tipo === 'exemplos' || b.tipo === 'dialogo') {
+          const frases = b.tipo === 'dialogo' ? b.falas.map((fala) => fala.slice(1)) : b.itens;
+          frases.forEach(([en, pt]) =>
+            incluir(b, { celulas: [{ texto: en, traducao: pt, ingles: true }], texto: normalizar(en + ' ' + pt) })
           );
         } else if (b.tipo === 'tempo') {
           const texto = [b.nome, b.afirmativa, b.negativa, b.interrogativa, b.uso, b.palavras, ...b.exemplo].join(' ');
-          itens.push({ secao: s, titulo: b.nome, html: `${formatar(b.uso)} <em>${formatar(b.exemplo[0])}</em>`, texto: normalizar(texto) });
+          incluir(b, { html: `${formatar(b.uso)} <em>${formatar(b.exemplo[0])}</em>`, texto: normalizar(texto) });
         }
       }
     }
@@ -389,11 +445,56 @@
   }
   let indice = null;
 
+  /* o mais provável primeiro: a própria palavra, o que começa com ela, a palavra inteira no texto, o resto */
+  function buscar(termo) {
+    const letra = /[\p{L}\p{N}]/u;
+    const palavraInteira = (texto) => {
+      for (let i = texto.indexOf(termo); i >= 0; i = texto.indexOf(termo, i + 1)) {
+        if (!letra.test(texto[i - 1] || ' ') && !letra.test(texto[i + termo.length] || ' ')) return true;
+      }
+      return false;
+    };
+    const peso = (i) =>
+      i.chave === termo || i.chave.split(/\s*[/,]\s*/).includes(termo) ? 0 : i.chave.startsWith(termo) ? 1 : palavraInteira(i.texto) ? 2 : 3;
+    return indice
+      .filter((i) => i.texto.includes(termo))
+      .map((item) => ({ item, peso: peso(item) }))
+      .sort((a, b) => a.peso - b.peso)
+      .map((r) => r.item);
+  }
+
+  /* marca o termo buscado dentro dos resultados, mesmo com acento diferente */
+  function destacar(raiz, termo) {
+    const nos = [];
+    const caminho = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+    while (caminho.nextNode()) if (!caminho.currentNode.parentElement.closest('button')) nos.push(caminho.currentNode);
+    for (const no of nos) {
+      let limpo = '';
+      const origem = []; // posição, no texto original, de cada letra do texto sem acento
+      [...no.data].reduce((posicao, letra) => {
+        for (const c of normalizar(letra)) {
+          limpo += c;
+          origem.push(posicao);
+        }
+        return posicao + letra.length;
+      }, 0);
+      origem.push(no.data.length);
+      // de trás para a frente, para as posições anteriores continuarem valendo
+      for (let i = limpo.lastIndexOf(termo); i >= 0; i = i ? limpo.lastIndexOf(termo, i - termo.length) : -1) {
+        const trecho = document.createRange();
+        trecho.setStart(no, origem[i]);
+        trecho.setEnd(no, origem[i + termo.length]);
+        trecho.surroundContents(document.createElement('mark'));
+        if (i < termo.length) break;
+      }
+    }
+  }
+
   function paginaBusca(consulta) {
     indice = indice || indiceDeBusca();
     const termo = normalizar(consulta.trim());
     if (campoBusca.value !== consulta) campoBusca.value = consulta;
-    const achados = termo.length < 2 ? [] : indice.filter((i) => i.texto.includes(termo));
+    const achados = termo.length < 2 ? [] : buscar(termo);
     const limite = 200;
     main.innerHTML = `
       <h1>Busca</h1>
@@ -406,7 +507,7 @@
         .slice(0, limite)
         .map(
           (i) => `<div class="resultado">
-            <a href="${CURSO.raiz}/secao/${i.secao.id}">${doisDigitos(i.secao.numero)} · ${escapar(i.secao.titulo)}${i.titulo ? ' › ' + escapar(i.titulo) : ''}</a>
+            <a href="${CURSO.raiz}/secao/${i.secao.id}${i.titulo ? '/' + i.titulo.id : ''}">${doisDigitos(i.secao.numero)} · ${escapar(i.secao.titulo)}${i.titulo ? ' › ' + escapar(i.titulo.titulo) : ''}</a>
             <div class="linha">${
               i.html ||
               i.celulas
@@ -420,7 +521,58 @@
           </div>`
         )
         .join('')}`;
+    if (achados.length) main.querySelectorAll('.resultado .linha').forEach((linha) => destacar(linha, termo));
     document.title = `Busca — ${CURSO.nome}`;
+  }
+
+  /* ------------------------------------------------------------------ cópia do progresso
+   * Só o progresso entra na cópia. Ao restaurar, cada valor é conferido e remontado:
+   * o arquivo pode ter sido alterado, e nada dele deve entrar na página sem passar por aqui.
+   */
+  const ehObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const textos = (v) => (Array.isArray(v) ? v.filter((i) => typeof i === 'string') : []);
+  const mapear = (v, f) =>
+    Object.fromEntries(Object.entries(ehObjeto(v) ? v : {}).map(([k, i]) => [k, f(i)]).filter(([, i]) => i !== null));
+  const numeros = (...campos) => (v) =>
+    ehObjeto(v) && campos.every((c) => Number.isFinite(v[c])) ? Object.fromEntries(campos.map((c) => [c, v[c]])) : null;
+  const PROGRESSO = {
+    estudadas: textos,
+    sei: (v) => mapear(v, textos),
+    notas: (v) => mapear(v, numeros('acertos', 'total')),
+    revisao: (v) => mapear(v, (cartoes) => mapear(cartoes, numeros('nivel', 'dia'))),
+  };
+  /* todas as chaves de progresso, de todos os cursos: [chave no aparelho, nome] */
+  const chavesDoProgresso = () =>
+    Object.keys(CONFIG.cursos).flatMap((id) => Object.keys(PROGRESSO).map((nome) => [chaveDoCurso(id, nome), nome]));
+
+  function salvarCopia() {
+    const progresso = {};
+    for (const [chave] of chavesDoProgresso()) {
+      const valor = armazenamento.ler(chave, null);
+      if (valor !== null) progresso[chave] = valor;
+    }
+    const arquivo = new Blob([JSON.stringify({ guia: 'ingles-essencial', progresso })], { type: 'application/json' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(arquivo);
+    link.download = 'progresso-idiomas.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  }
+
+  async function restaurarCopia(arquivo) {
+    let dados = null;
+    try {
+      dados = JSON.parse(await arquivo.text());
+    } catch (e) {
+      /* não é JSON: cai na mensagem abaixo */
+    }
+    if (!ehObjeto(dados) || dados.guia !== 'ingles-essencial' || !ehObjeto(dados.progresso)) {
+      alert('Este arquivo não é uma cópia do progresso deste site.');
+      return;
+    }
+    if (!confirm('Trocar o progresso deste aparelho, em todos os idiomas, pelo da cópia?')) return;
+    for (const [chave, nome] of chavesDoProgresso()) armazenamento.gravar(chave, PROGRESSO[nome](dados.progresso[chave]));
+    location.reload();
   }
 
   let pedidoInstalacao = null;
@@ -472,6 +624,12 @@
             ${botaoOuvir(CURSO.fraseVoz)}
           </label>
           ${temVoz ? '' : `<p class="suave">Este navegador não tem voz em ${CURSO.idioma} disponível.</p>`}
+          <p class="suave">O progresso fica só neste aparelho. Para levar a outro, ou não perder se limpar o navegador, salve uma cópia.</p>
+          <p class="acoes">
+            <button id="salvar-copia" class="botao secundario" type="button">Salvar uma cópia</button>
+            <button id="restaurar-copia" class="botao secundario" type="button">Restaurar uma cópia</button>
+            <input id="arquivo-copia" type="file" accept=".json,application/json" hidden>
+          </p>
           <p><button id="zerar" class="botao secundario" type="button">Apagar meu progresso em ${CURSO.idioma}</button></p>
         </section>
       </div>
@@ -488,6 +646,13 @@
     faixa.addEventListener('input', () => {
       armazenamento.gravar('ie-velocidade', Number(faixa.value));
       document.getElementById('velocidade-valor').textContent = faixa.value + 'x';
+    });
+    document.getElementById('salvar-copia').addEventListener('click', salvarCopia);
+    const seletor = document.getElementById('arquivo-copia');
+    document.getElementById('restaurar-copia').addEventListener('click', () => seletor.click());
+    seletor.addEventListener('change', async () => {
+      if (seletor.files[0]) await restaurarCopia(seletor.files[0]);
+      seletor.value = ''; // permite escolher o mesmo arquivo de novo
     });
     document.getElementById('zerar').addEventListener('click', () => {
       if (!confirm(`Apagar os capítulos concluídos, as notas dos exercícios e o progresso dos flashcards do curso de ${CURSO.idioma}?`)) return;
@@ -513,6 +678,23 @@
   }
 
   /* ------------------------------------------------------------------ rotas */
+  function decodificar(texto) {
+    try {
+      return decodeURIComponent(texto);
+    } catch (e) {
+      return texto; // endereço digitado à mão com um % solto
+    }
+  }
+
+  /* vai até a parte pedida no endereço (#/secao/vocabulario/cores); devolve false se não houver */
+  function irParaParte() {
+    const partes = location.hash.slice(CURSO.raiz.length + 1).split('/');
+    const alvo = partes[0] === 'secao' && partes[2] && document.getElementById(partes[2]);
+    if (!alvo) return false;
+    alvo.scrollIntoView();
+    return true;
+  }
+
   function rotear() {
     const partes = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     if (partes[0] === CURSO.id) partes.shift();
@@ -525,7 +707,7 @@
       Praticar.renderizar(main, partes.slice(1), { formatar, escapar, botaoOuvir, falar });
       document.title = `Praticar — ${CURSO.nome}`;
     } else if (partes[0] === 'baixar') paginaBaixar();
-    else if (partes[0] === 'busca') paginaBusca(decodeURIComponent(partes.slice(1).join('/')));
+    else if (partes[0] === 'busca') paginaBusca(decodificar(partes.slice(1).join('/')));
     else paginaNaoEncontrada();
     montarLateral();
   }
@@ -541,8 +723,8 @@
     rotear();
     fecharMenu();
     if (!location.hash.startsWith(CURSO.raiz + '/busca')) {
-      window.scrollTo(0, 0);
       main.focus({ preventScroll: true });
+      if (!irParaParte()) window.scrollTo(0, 0);
     }
   });
 
@@ -561,8 +743,33 @@
     }, 220);
   });
 
-  /* qualquer botão com data-falar lê o texto em voz alta */
+  /* "Pular para o conteúdo": sem mudar o endereço, que aqui é a página aberta */
+  document.querySelector('.pular').addEventListener('click', (evento) => {
+    evento.preventDefault();
+    main.focus();
+  });
+
+  /* tocar de novo no link da parte já aberta: o endereço não muda, então rola aqui */
+  main.addEventListener('click', (evento) => {
+    const link = evento.target.closest('.indice a');
+    if (link && link.getAttribute('href') === location.hash) irParaParte();
+  });
+
+  /* a tecla / abre a busca */
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key !== '/' || evento.ctrlKey || evento.metaKey || evento.altKey || evento.target.closest?.('input, textarea')) return;
+    evento.preventDefault();
+    campoBusca.focus();
+  });
+
+  /* qualquer botão com data-falar lê o texto em voz alta; data-falar-tudo lê (ou para) a conversa */
   document.addEventListener('click', (evento) => {
+    const tudo = evento.target.closest('[data-falar-tudo]');
+    if (tudo) {
+      if (speechSynthesis.speaking) speechSynthesis.cancel();
+      else falar(...[...tudo.closest('.dialogo').querySelectorAll('[data-falar]')].map((b) => b.dataset.falar));
+      return;
+    }
     const botao = evento.target.closest('[data-falar]');
     if (!botao) return;
     evento.preventDefault();
@@ -583,6 +790,7 @@
   document.querySelector('.marca span').textContent = CURSO.nome;
   document.querySelector('link[rel="icon"]').href = CURSO.icone;
   rotear();
+  irParaParte();
 
   /* salva o site no aparelho para funcionar offline (só quando publicado em http/https) */
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

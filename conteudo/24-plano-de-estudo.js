@@ -6,7 +6,7 @@ secao({
   intro: 'Técnicas simples para aprender palavras novas e não esquecer mais.',
   blocos: [
     lista([
-      '**Repetição espaçada:** use flashcards (a aba **Praticar** deste site, ou o Anki, gratuito no computador, no Android e na web). Revise a palavra 1 dia, 3 dias, 7 dias e 30 dias depois de aprender.',
+      '**Repetição espaçada:** use flashcards (a aba **Praticar** deste site, ou o Anki, gratuito no computador, no Android e na web). A **Revisão de hoje**, no menu, traz cada palavra de volta 1, 3, 7 e 30 dias depois.',
       '**Aprenda em blocos (chunks):** em vez de decorar "decision", decore "make a decision". Frases inteiras fixam melhor.',
       '**Crie suas próprias frases:** para cada palavra nova, escreva 2 frases sobre a sua vida real.',
       '**10 palavras por dia** = 300 por mês = mais de 3.600 por ano. Com cerca de 3.000 palavras (as mais frequentes) você já conhece cerca de 90% das palavras de uma conversa comum.',

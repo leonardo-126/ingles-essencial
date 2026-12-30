@@ -4,12 +4,14 @@ Guia gratuito para aprender inglês e espanhol, explicado em português: conecto
 preposições, falsos cognatos, vocabulário por temas, números e datas, pronúncia e muito mais.
 
 - **Dois cursos no mesmo site:** os botões **EN** e **ES** no topo trocam o idioma. Cada curso tem o seu progresso.
-- **24 capítulos por idioma** com tabelas, regras, dicas e exemplos traduzidos.
+- **25 capítulos por idioma** com tabelas, regras, dicas, exemplos traduzidos e diálogos para ouvir.
 - **Pronúncia:** o botão 🔊 lê em voz alta cada palavra e exemplo no idioma do curso (voz do próprio navegador).
-- **Exercícios em cada capítulo** (257 em inglês e 261 em espanhol): múltipla escolha e completar a lacuna, com correção e explicação.
+- **Exercícios em cada capítulo** (267 em inglês e 271 em espanhol): múltipla escolha e completar a lacuna, com correção e explicação.
   Acertando 70% das questões, o capítulo fica concluído.
 - **Flashcards e quiz** montados a partir do conteúdo, com progresso salvo no aparelho.
-- **Busca** em todo o guia, sem acento e sem diferenciar maiúsculas.
+- **Revisão espaçada:** o que você estudou volta na **Revisão de hoje** depois de 1, 3, 7 e 30 dias; o que errar volta no mesmo dia.
+- **Cópia do progresso:** na página **Baixar**, dá para salvar o progresso num arquivo e restaurar em outro aparelho.
+- **Busca** em todo o guia, sem acento e sem diferenciar maiúsculas (a tecla `/` abre a busca).
 - **Funciona offline:** dá para instalar como aplicativo ou baixar o site inteiro e abrir o `index.html`.
 - **Tema claro e escuro**, feito para celular e computador.
 - O guia de inglês também pode ser baixado em PDF (`assets/guia-ingles.pdf`).
@@ -59,7 +61,7 @@ brother / sister | irmão / irmã
 - A opção `cartoes` transforma a tabela em baralho de flashcards e quiz. Sem ela, a tabela só aparece na página.
 - Nos textos dá para usar `**negrito**`, `*itálico*` e `~~riscado~~` (para mostrar a forma errada).
 - Outros blocos: `dica(...)`, `regra(...)`, `atencao(...)`, `paragrafo(...)`, `lista([...])`, `exemplos(...)`,
-  `subtitulo(...)`, `tempo(...)` e `exercicio(...)`. Todos estão explicados em `js/base.js`.
+  `subtitulo(...)`, `tempo(...)`, `dialogo(...)` e `exercicio(...)`. Todos estão explicados em `js/base.js`.
 
 ### Exercícios
 
@@ -101,7 +103,7 @@ css/estilo.css        visual (tema claro e escuro, celular)
 js/config.js          idiomas do site e endereço do repositório
 js/base.js            funções que montam o conteúdo (tabela, dica, regra…)
 js/app.js             navegação, páginas, busca, voz, progresso e tema
-js/praticar.js        flashcards e quiz
+js/praticar.js        flashcards, revisão espaçada e quiz
 js/exercicios.js      página de exercícios de cada capítulo
 conteudo/             um arquivo por capítulo de inglês (os de espanhol ficam em conteudo/es/)
 exercicios/           os exercícios de cada capítulo (os de espanhol ficam em exercicios/es/)
