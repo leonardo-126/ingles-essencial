@@ -9,6 +9,7 @@ preposições, falsos cognatos, vocabulário por temas, números e datas, pronú
 - **Exercícios em cada capítulo** (267 em inglês e 271 em espanhol): múltipla escolha e completar a lacuna, com correção e explicação.
   Acertando 70% das questões, o capítulo fica concluído.
 - **Flashcards e quiz** montados a partir do conteúdo, com progresso salvo no aparelho.
+- **Ditado:** ouça uma frase do guia (normal ou devagar), escreva e veja a correção palavra por palavra.
 - **Revisão espaçada:** o que você estudou volta na **Revisão de hoje** depois de 1, 3, 7 e 30 dias; o que errar volta no mesmo dia.
 - **Cópia do progresso:** na página **Baixar**, dá para salvar o progresso num arquivo e restaurar em outro aparelho.
 - **Busca** em todo o guia, sem acento e sem diferenciar maiúsculas (a tecla `/` abre a busca).
@@ -105,6 +106,7 @@ js/base.js            funções que montam o conteúdo (tabela, dica, regra…)
 js/app.js             navegação, páginas, busca, voz, progresso e tema
 js/praticar.js        flashcards, revisão espaçada e quiz
 js/exercicios.js      página de exercícios de cada capítulo
+js/ditado.js          ditado: ouvir uma frase do guia e escrever
 conteudo/             um arquivo por capítulo de inglês (os de espanhol ficam em conteudo/es/)
 exercicios/           os exercícios de cada capítulo (os de espanhol ficam em exercicios/es/)
 sw.js                 guarda o site no aparelho para funcionar offline

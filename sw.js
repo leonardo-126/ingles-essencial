@@ -5,7 +5,7 @@
  * (v1 → v2 …). Assim quem já instalou recebe a versão nova.
  * Ao criar um arquivo novo em conteudo/ ou exercicios/, inclua também na lista ARQUIVOS.
  */
-const VERSAO = 'ingles-essencial-v8';
+const VERSAO = 'ingles-essencial-v9';
 
 const ARQUIVOS = [
   './',
@@ -16,6 +16,7 @@ const ARQUIVOS = [
   'js/base.js',
   'js/praticar.js',
   'js/exercicios.js',
+  'js/ditado.js',
   'js/app.js',
   'conteudo/01-conectores.js',
   'conteudo/02-verbo-to-be.js',

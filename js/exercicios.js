@@ -190,6 +190,7 @@ window.Exercicios = (function () {
 
   return {
     renderizar,
+    semAcento, // o ditado compara as palavras do mesmo jeito
     notas,
     tem: (id) => !!(GUIA.exercicios && GUIA.exercicios[id] && GUIA.exercicios[id].length),
     zerar() {

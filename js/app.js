@@ -77,14 +77,21 @@
   function falar(...textos) {
     if (!temVoz) return;
     speechSynthesis.cancel();
-    textos.forEach(porNaFila);
+    textos.forEach((texto) => porNaFila(texto));
   }
 
-  function porNaFila(texto) {
+  function falarDevagar(texto) {
+    if (!temVoz) return;
+    speechSynthesis.cancel();
+    porNaFila(texto, 0.6);
+  }
+
+  /* ritmo: multiplica a velocidade escolhida nas preferências */
+  function porNaFila(texto, ritmo = 1) {
     const fala = new SpeechSynthesisUtterance(textoParaFala(texto));
     fala.lang = vozDoCurso ? vozDoCurso.lang.replace('_', '-') : CURSO.vozes[0];
     if (vozDoCurso) fala.voice = vozDoCurso;
-    fala.rate = armazenamento.ler('ie-velocidade', 0.9);
+    fala.rate = armazenamento.ler('ie-velocidade', 0.9) * ritmo;
     speechSynthesis.speak(fala);
   }
 
@@ -129,6 +136,7 @@
         <a href="${CURSO.raiz}/"${rotaAtual === CURSO.raiz + '/' || rotaAtual === CURSO.raiz ? ' aria-current="page"' : ''}>🏠 Início</a>
         <a href="${CURSO.raiz}/praticar"${rotaAtual === revisao ? '' : marcar(CURSO.raiz + '/praticar')}>🃏 Praticar: flashcards e quiz</a>
         <a href="${revisao}"${marcar(revisao)}>🔁 Revisão de hoje <span class="contagem" data-revisar>${Praticar.paraRevisar() || ''}</span></a>
+        <a href="${CURSO.raiz}/ditado"${marcar(CURSO.raiz + '/ditado')}>🎧 Ditado: ouvir e escrever</a>
         <a href="${CURSO.raiz}/baixar"${marcar(CURSO.raiz + '/baixar')}>⬇️ Baixar e instalar</a>
       </div>
       <p class="nav-rotulo">Capítulos</p>
@@ -166,8 +174,8 @@
 
   /* ------------------------------------------------------------------ troca de idioma */
   function montarIdiomas(pagina) {
-    // Praticar e Baixar existem em todos os cursos; das outras páginas, vai para o início
-    const destino = pagina === 'praticar' || pagina === 'baixar' ? pagina : '';
+    // estas páginas existem em todos os cursos; das outras, vai para o início
+    const destino = ['praticar', 'ditado', 'baixar'].includes(pagina) ? pagina : '';
     document.querySelector('.idiomas').innerHTML = Object.entries(CONFIG.cursos)
       .map(
         ([id, c]) => `<a href="${raizDoCurso(id)}/${destino}" title="Estudar ${escapar(c.idioma)}" aria-label="Estudar ${escapar(c.idioma)}"${
@@ -365,6 +373,7 @@
                 ? `<a class="botao secundario" href="${CURSO.raiz}/praticar/capitulo/${s.id}">🃏 Praticar este capítulo (${baralhos.length} baralhos)</a>`
                 : baralhos.map((b) => `<a class="botao secundario" href="${CURSO.raiz}/praticar/${b.id}/cartoes">🃏 Praticar: ${escapar(b.nome)}</a>`).join('')
             }
+            ${temVoz && Ditado.tem(s.id) ? `<a class="botao secundario" href="${CURSO.raiz}/ditado/${s.id}">🎧 Ditado</a>` : ''}
           </div>
         </header>
         ${indiceDoCapitulo(s, titulos)}
@@ -706,6 +715,9 @@
     else if (partes[0] === 'praticar') {
       Praticar.renderizar(main, partes.slice(1), { formatar, escapar, botaoOuvir, falar });
       document.title = `Praticar — ${CURSO.nome}`;
+    } else if (partes[0] === 'ditado') {
+      Ditado.renderizar(main, partes[1], { formatar, escapar, botaoOuvir, falar, falarDevagar, temVoz });
+      document.title = `Ditado — ${CURSO.nome}`;
     } else if (partes[0] === 'baixar') paginaBaixar();
     else if (partes[0] === 'busca') paginaBusca(decodificar(partes.slice(1).join('/')));
     else paginaNaoEncontrada();
