@@ -175,6 +175,7 @@ window.Exercicios = (function () {
       estado.corrigido = true;
       estado.acertos = lista.filter((q, i) => acertou(q, respostas[i])).length;
       guardarNota(secao.id, estado.acertos, lista.length);
+      Atividade.registrar(lista.length);
       if (estado.acertos >= precisa) aoConcluir(secao.id);
       renderizar(main, secao, proxima, u, aoConcluir);
       main.querySelector('.resultado-ex').scrollIntoView({ block: 'center' });

@@ -137,6 +137,8 @@
         <a href="${CURSO.raiz}/praticar"${rotaAtual === revisao ? '' : marcar(CURSO.raiz + '/praticar')}>🃏 Praticar: flashcards e quiz</a>
         <a href="${revisao}"${marcar(revisao)}>🔁 Revisão de hoje <span class="contagem" data-revisar>${Praticar.paraRevisar() || ''}</span></a>
         <a href="${CURSO.raiz}/ditado"${marcar(CURSO.raiz + '/ditado')}>🎧 Ditado: ouvir e escrever</a>
+        <a href="${CURSO.raiz}/montar"${marcar(CURSO.raiz + '/montar')}>🧩 Montar a frase</a>
+        <a href="${CURSO.raiz}/falar"${marcar(CURSO.raiz + '/falar')}>🎤 Falar: treinar a pronúncia</a>
         <a href="${CURSO.raiz}/baixar"${marcar(CURSO.raiz + '/baixar')}>⬇️ Baixar e instalar</a>
       </div>
       <p class="nav-rotulo">Capítulos</p>
@@ -148,7 +150,8 @@
           )
           .join('')}
       </ol>
-      <p class="nav-progresso">${estudadas.size} de ${secoes.length} capítulos concluídos</p>`;
+      <p class="nav-progresso">${estudadas.size} de ${secoes.length} capítulos concluídos</p>
+      <p class="nav-progresso">🎯 Meta de hoje: <span data-meta>${Atividade.contagem()}</span></p>`;
   }
 
   const botaoMenu = document.querySelector('.menu-btn');
@@ -175,7 +178,7 @@
   /* ------------------------------------------------------------------ troca de idioma */
   function montarIdiomas(pagina) {
     // estas páginas existem em todos os cursos; das outras, vai para o início
-    const destino = ['praticar', 'ditado', 'baixar'].includes(pagina) ? pagina : '';
+    const destino = ['praticar', 'ditado', 'montar', 'falar', 'baixar'].includes(pagina) ? pagina : '';
     document.querySelector('.idiomas').innerHTML = Object.entries(CONFIG.cursos)
       .map(
         ([id, c]) => `<a href="${raizDoCurso(id)}/${destino}" title="Estudar ${escapar(c.idioma)}" aria-label="Estudar ${escapar(c.idioma)}"${
@@ -321,6 +324,7 @@
             </section>`
           : ''
       }
+      ${Atividade.quadroHtml()}
       <div class="resumo-progresso">
         <span class="suave">${estudadas.size} de ${secoes.length} capítulos concluídos (${pct}%) — conclua um capítulo acertando os exercícios dele.</span>
         <div class="barra" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div>
@@ -374,6 +378,8 @@
                 : baralhos.map((b) => `<a class="botao secundario" href="${CURSO.raiz}/praticar/${b.id}/cartoes">🃏 Praticar: ${escapar(b.nome)}</a>`).join('')
             }
             ${temVoz && Ditado.tem(s.id) ? `<a class="botao secundario" href="${CURSO.raiz}/ditado/${s.id}">🎧 Ditado</a>` : ''}
+            ${Treino.tem('montar', s.id) ? `<a class="botao secundario" href="${CURSO.raiz}/montar/${s.id}">🧩 Montar frases</a>` : ''}
+            ${Treino.tem('falar', s.id) ? `<a class="botao secundario" href="${CURSO.raiz}/falar/${s.id}">🎤 Falar</a>` : ''}
           </div>
         </header>
         ${indiceDoCapitulo(s, titulos)}
@@ -549,6 +555,7 @@
     sei: (v) => mapear(v, textos),
     notas: (v) => mapear(v, numeros('acertos', 'total')),
     revisao: (v) => mapear(v, (cartoes) => mapear(cartoes, numeros('nivel', 'dia'))),
+    atividade: (v) => mapear(v, (n) => (Number.isFinite(n) ? n : null)),
   };
   /* todas as chaves de progresso, de todos os cursos: [chave no aparelho, nome] */
   const chavesDoProgresso = () =>
@@ -632,6 +639,11 @@
             <output id="velocidade-valor">${velocidade}x</output>
             ${botaoOuvir(CURSO.fraseVoz)}
           </label>
+          <label>Meta diária
+            <select id="meta" class="ditado-capitulo">${Atividade.METAS.map(
+              (n) => `<option value="${n}"${n === Atividade.meta() ? ' selected' : ''}>${n} atividades</option>`
+            ).join('')}</select>
+          </label>
           ${temVoz ? '' : `<p class="suave">Este navegador não tem voz em ${CURSO.idioma} disponível.</p>`}
           <p class="suave">O progresso fica só neste aparelho. Para levar a outro, ou não perder se limpar o navegador, salve uma cópia.</p>
           <p class="acoes">
@@ -656,6 +668,10 @@
       armazenamento.gravar('ie-velocidade', Number(faixa.value));
       document.getElementById('velocidade-valor').textContent = faixa.value + 'x';
     });
+    document.getElementById('meta').addEventListener('change', (evento) => {
+      Atividade.mudarMeta(Number(evento.target.value));
+      montarLateral();
+    });
     document.getElementById('salvar-copia').addEventListener('click', salvarCopia);
     const seletor = document.getElementById('arquivo-copia');
     document.getElementById('restaurar-copia').addEventListener('click', () => seletor.click());
@@ -664,11 +680,12 @@
       seletor.value = ''; // permite escolher o mesmo arquivo de novo
     });
     document.getElementById('zerar').addEventListener('click', () => {
-      if (!confirm(`Apagar os capítulos concluídos, as notas dos exercícios e o progresso dos flashcards do curso de ${CURSO.idioma}?`)) return;
+      if (!confirm(`Apagar os capítulos concluídos, as notas dos exercícios, o progresso dos flashcards e os dias de estudo do curso de ${CURSO.idioma}?`)) return;
       estudadas.clear();
       armazenamento.gravar(CURSO.chave('estudadas'), []);
       Praticar.zerar();
       Exercicios.zerar();
+      Atividade.zerar();
       montarLateral();
       paginaBaixar();
     });
@@ -718,6 +735,9 @@
     } else if (partes[0] === 'ditado') {
       Ditado.renderizar(main, partes[1], { formatar, escapar, botaoOuvir, falar, falarDevagar, temVoz });
       document.title = `Ditado — ${CURSO.nome}`;
+    } else if (partes[0] === 'montar' || partes[0] === 'falar') {
+      Treino.renderizar(main, partes[0], partes[1], { formatar, escapar, botaoOuvir, falar, falarDevagar, temVoz });
+      document.title = `${Treino.titulo(partes[0])} — ${CURSO.nome}`;
     } else if (partes[0] === 'baixar') paginaBaixar();
     else if (partes[0] === 'busca') paginaBusca(decodificar(partes.slice(1).join('/')));
     else paginaNaoEncontrada();
@@ -726,6 +746,7 @@
 
   window.addEventListener('hashchange', () => {
     if (temVoz) speechSynthesis.cancel();
+    Treino.parar();
     if (cursoDoEndereco() !== CURSO.id) {
       // outro idioma: recarrega para montar tudo com o conteúdo e o progresso do outro curso
       window.scrollTo(0, 0);

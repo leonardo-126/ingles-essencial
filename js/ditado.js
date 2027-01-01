@@ -187,6 +187,7 @@ window.Ditado = (function () {
       if (rodada.correcao) return;
       if (!palavras(campo.value).length) return campo.focus();
       rodada.correcao = corrigir(frase.texto, campo.value);
+      Atividade.registrar();
       if (rodada.correcao.certa) rodada.acertos++;
       else rodada.erros.push(frase);
       redesenhar();

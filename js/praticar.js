@@ -57,7 +57,7 @@ window.Praticar = (function () {
    */
   const INTERVALOS = [1, 3, 7, 30];
   const POR_RODADA = 20;
-  const hoje = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+  const { hoje } = Atividade;
 
   function lerRevisao() {
     try {
@@ -266,6 +266,7 @@ window.Praticar = (function () {
       const item = flash.itens[flash.pos];
       if (!item) return;
       marcar(item.baralho, item.cartao, sabe);
+      Atividade.registrar();
       flash.pos++;
       flash.virado = false;
       redesenhar();
@@ -396,6 +397,7 @@ window.Praticar = (function () {
       if (opcao && quiz.resposta === null) {
         const p = quiz.perguntas[quiz.pos];
         quiz.resposta = Number(opcao.dataset.opcao);
+        Atividade.registrar();
         if (p.opcoes[quiz.resposta] === p.certa) quiz.acertos++;
         else {
           quiz.erros.push(p);
