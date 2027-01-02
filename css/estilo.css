@@ -1079,6 +1079,46 @@ mark {
   border-color: var(--errado);
 }
 
+/* ===================================================================== Conversa */
+.conversa {
+  display: grid;
+  gap: 18px;
+  max-width: 640px;
+  margin: 16px auto 0;
+}
+.baloes {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.baloes li {
+  justify-self: start;
+  max-width: 85%;
+  padding: 10px 14px;
+  border: 1px solid var(--linha);
+  border-radius: 16px 16px 16px 4px;
+  background: var(--superficie);
+}
+.baloes li.eu {
+  justify-self: end;
+  border-color: transparent;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--destaque-suave);
+}
+.baloes .quem {
+  display: block;
+  color: var(--destaque);
+  font-size: 0.8rem;
+}
+.vez .pergunta {
+  margin-top: 0;
+}
+.vez .aviso-ex {
+  margin-bottom: 0;
+}
+
 /* ===================================================================== Meta diária */
 .meta {
   display: grid;

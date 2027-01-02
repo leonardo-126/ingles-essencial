@@ -69,7 +69,7 @@ window.Treino = (function () {
 
   /* o que recomeça a cada frase */
   function fraseNova() {
-    return { fichas: null, escolhidas: [], certa: null, tentativa: null, ouvindo: false, aviso: '' };
+    return { fichas: null, escolhidas: [], certa: null, tentativa: null, aviso: '' };
   }
 
   /* ------------------------------------------------------------------ montar */
@@ -111,12 +111,12 @@ window.Treino = (function () {
 
   /* ------------------------------------------------------------------ falar */
   let reconhecedor = null;
+  const ouvindo = () => reconhecedor !== null;
 
   function parar() {
     const antigo = reconhecedor;
     reconhecedor = null; // os avisos que ainda chegarem dele são ignorados
     if (antigo) antigo.abort();
-    if (rodadas.falar) rodadas.falar.ouvindo = false;
   }
 
   /* o navegador costuma escrever "7" quando a pessoa diz "seven" */
@@ -147,38 +147,33 @@ window.Treino = (function () {
   };
   const NAO_OUVI = 'Não ouvi nada. Toque em Falar e leia a frase em voz alta.';
 
-  function escutar(rodada, frase, redesenhar) {
+  /* ouve uma vez e avisa com { tentativa } ou { aviso }; depois de parar(), não avisa mais */
+  function escutar(frase, aoTerminar) {
     parar();
     const atual = new Reconhecimento();
     reconhecedor = atual;
     atual.lang = CURSO.vozes[0];
     atual.maxAlternatives = 3;
-    Object.assign(rodada, { ouvindo: true, aviso: '', tentativa: null });
 
-    const terminar = (mudancas) => {
+    const terminar = (resultado) => {
       if (reconhecedor !== atual) return;
       reconhecedor = null;
-      Object.assign(rodada, { ouvindo: false }, mudancas);
-      redesenhar();
+      aoTerminar(resultado);
     };
-    atual.onresult = (evento) => {
-      if (reconhecedor !== atual) return;
-      const tentativa = avaliar(frase, [...evento.results[0]].map((r) => r.transcript));
-      if (rodada.certa === null) Atividade.registrar(); // repetir a mesma frase não conta de novo
-      if (tentativa.passou && !rodada.certa) rodada.acertos++;
-      terminar({ tentativa, certa: rodada.certa || tentativa.passou });
-    };
+    atual.onresult = (evento) => terminar({ tentativa: avaliar(frase, [...evento.results[0]].map((r) => r.transcript)) });
     atual.onerror = (evento) => terminar({ aviso: ERROS_DO_MICROFONE[evento.error] || NAO_OUVI });
     atual.onend = () => terminar({ aviso: NAO_OUVI }); // só chega aqui se não houve resultado nem erro
     try {
       atual.start();
     } catch (e) {
-      terminar({ aviso: 'Não foi possível ligar o microfone. Tente de novo.' });
+      reconhecedor = null;
+      setTimeout(() => aoTerminar({ aviso: 'Não foi possível ligar o microfone. Tente de novo.' }));
     }
   }
 
   function corpoFalar(rodada, frase, u) {
-    const { tentativa, ouvindo, aviso, certa } = rodada;
+    const { tentativa, aviso, certa } = rodada;
+    const gravando = ouvindo();
     return `
       <div class="caixa falar-frase">${fraseHtml(frase, u)}</div>
       <p class="acoes ditado-ouvir">
@@ -188,8 +183,8 @@ window.Treino = (function () {
                <button class="botao secundario" type="button" data-acao="devagar">🐢 Devagar</button>`
             : ''
         }
-        <button class="botao${ouvindo ? ' gravando' : ''}" type="button" data-acao="falar" aria-pressed="${ouvindo}">${
-          ouvindo ? '⏹ Ouvindo… toque para parar' : tentativa ? '🎤 Falar de novo' : '🎤 Falar'
+        <button class="botao${gravando ? ' gravando' : ''}" type="button" data-acao="falar" aria-pressed="${gravando}">${
+          gravando ? '⏹ Ouvindo… toque para parar' : tentativa ? '🎤 Falar de novo' : '🎤 Falar'
         }</button>
       </p>
       <div role="status">
@@ -309,14 +304,23 @@ window.Treino = (function () {
         u.falar(frase.texto);
         seguir('[data-acao="proxima"]');
       } else if (acao === 'falar') {
-        if (rodada.ouvindo) parar();
+        if (ouvindo()) parar();
         else {
           u.falar(); // cala a voz do site, para o microfone não ouvir a própria página
-          escutar(rodada, frase, () => seguir('[data-acao="falar"]'));
+          Object.assign(rodada, { aviso: '', tentativa: null });
+          escutar(frase, ({ tentativa = null, aviso = '' }) => {
+            if (tentativa) {
+              if (rodada.certa === null) Atividade.registrar(); // repetir a mesma frase não conta de novo
+              if (tentativa.passou && !rodada.certa) rodada.acertos++;
+              rodada.certa = rodada.certa || tentativa.passou;
+            }
+            Object.assign(rodada, { tentativa, aviso });
+            seguir('[data-acao="falar"]');
+          });
         }
         seguir('[data-acao="falar"]');
       } else if (acao === 'ouvir' || acao === 'devagar' || botao.dataset.falar) {
-        const ouvia = rodada.ouvindo;
+        const ouvia = ouvindo();
         parar();
         if (acao === 'ouvir') u.falar(frase.texto);
         else if (acao === 'devagar') u.falarDevagar(frase.texto);
@@ -334,5 +338,6 @@ window.Treino = (function () {
     });
   }
 
-  return { renderizar, tem, parar, titulo: (modo) => MODOS[modo].titulo };
+  // a página Conversa usa o mesmo microfone
+  return { renderizar, tem, temMicrofone: !!Reconhecimento, escutar, ouvindo, parar, titulo: (modo) => MODOS[modo].titulo };
 })();

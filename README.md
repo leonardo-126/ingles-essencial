@@ -13,6 +13,7 @@ preposições, falsos cognatos, vocabulário por temas, números e datas, pronú
 - **Montar a frase:** leia a tradução e ponha as palavras na ordem certa.
 - **Falar:** leia a frase em voz alta e veja quais palavras foram entendidas. Precisa de microfone e de um navegador com
   reconhecimento de voz (Chrome, Edge ou Safari); em alguns deles, também de internet.
+- **Conversa:** faça o papel de um personagem dos diálogos e responda tocando ou falando; o site faz o outro papel.
 - **Meta diária:** cada resposta conta para a meta do dia, e a página inicial mostra a semana e os dias seguidos de estudo.
 - **Revisão espaçada:** o que você estudou volta na **Revisão de hoje** depois de 1, 3, 7 e 30 dias; o que errar volta no mesmo dia.
 - **Cópia do progresso:** na página **Baixar**, dá para salvar o progresso num arquivo e restaurar em outro aparelho.

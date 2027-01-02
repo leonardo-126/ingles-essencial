@@ -139,6 +139,7 @@
         <a href="${CURSO.raiz}/ditado"${marcar(CURSO.raiz + '/ditado')}>🎧 Ditado: ouvir e escrever</a>
         <a href="${CURSO.raiz}/montar"${marcar(CURSO.raiz + '/montar')}>🧩 Montar a frase</a>
         <a href="${CURSO.raiz}/falar"${marcar(CURSO.raiz + '/falar')}>🎤 Falar: treinar a pronúncia</a>
+        <a href="${CURSO.raiz}/conversa"${marcar(CURSO.raiz + '/conversa')}>🎭 Conversa: faça um papel</a>
         <a href="${CURSO.raiz}/baixar"${marcar(CURSO.raiz + '/baixar')}>⬇️ Baixar e instalar</a>
       </div>
       <p class="nav-rotulo">Capítulos</p>
@@ -178,7 +179,7 @@
   /* ------------------------------------------------------------------ troca de idioma */
   function montarIdiomas(pagina) {
     // estas páginas existem em todos os cursos; das outras, vai para o início
-    const destino = ['praticar', 'ditado', 'montar', 'falar', 'baixar'].includes(pagina) ? pagina : '';
+    const destino = ['praticar', 'ditado', 'montar', 'falar', 'conversa', 'baixar'].includes(pagina) ? pagina : '';
     document.querySelector('.idiomas').innerHTML = Object.entries(CONFIG.cursos)
       .map(
         ([id, c]) => `<a href="${raizDoCurso(id)}/${destino}" title="Estudar ${escapar(c.idioma)}" aria-label="Estudar ${escapar(c.idioma)}"${
@@ -221,6 +222,7 @@
       <section class="dialogo">
         <p class="suave">${formatar(b.contexto)}</p>
         ${temVoz ? '<button class="botao secundario" type="button" data-falar-tudo>▶ Ouvir / parar a conversa</button>' : ''}
+        <a class="botao secundario" href="${Conversa.enderecoDoBloco(b)}">🎭 Participar da conversa</a>
         <ol>${b.falas
           .map(
             ([quem, frase, traducao]) => `<li><strong class="quem">${escapar(quem)}</strong>
@@ -555,6 +557,7 @@
     sei: (v) => mapear(v, textos),
     notas: (v) => mapear(v, numeros('acertos', 'total')),
     revisao: (v) => mapear(v, (cartoes) => mapear(cartoes, numeros('nivel', 'dia'))),
+    conversas: textos,
     atividade: (v) => mapear(v, (n) => (Number.isFinite(n) ? n : null)),
   };
   /* todas as chaves de progresso, de todos os cursos: [chave no aparelho, nome] */
@@ -680,12 +683,13 @@
       seletor.value = ''; // permite escolher o mesmo arquivo de novo
     });
     document.getElementById('zerar').addEventListener('click', () => {
-      if (!confirm(`Apagar os capítulos concluídos, as notas dos exercícios, o progresso dos flashcards e os dias de estudo do curso de ${CURSO.idioma}?`)) return;
+      if (!confirm(`Apagar os capítulos concluídos, as notas dos exercícios, o progresso dos flashcards, as conversas e os dias de estudo do curso de ${CURSO.idioma}?`)) return;
       estudadas.clear();
       armazenamento.gravar(CURSO.chave('estudadas'), []);
       Praticar.zerar();
       Exercicios.zerar();
       Atividade.zerar();
+      Conversa.zerar();
       montarLateral();
       paginaBaixar();
     });
@@ -738,6 +742,9 @@
     } else if (partes[0] === 'montar' || partes[0] === 'falar') {
       Treino.renderizar(main, partes[0], partes[1], { formatar, escapar, botaoOuvir, falar, falarDevagar, temVoz });
       document.title = `${Treino.titulo(partes[0])} — ${CURSO.nome}`;
+    } else if (partes[0] === 'conversa') {
+      Conversa.renderizar(main, partes.slice(1), { formatar, escapar, botaoOuvir, falar });
+      document.title = `Conversa — ${CURSO.nome}`;
     } else if (partes[0] === 'baixar') paginaBaixar();
     else if (partes[0] === 'busca') paginaBusca(decodificar(partes.slice(1).join('/')));
     else paginaNaoEncontrada();

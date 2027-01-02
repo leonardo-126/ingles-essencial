@@ -1,6 +1,6 @@
 /*
  * Meta diária e sequência de dias.
- * Cada resposta (cartão, quiz, exercício, ditado, montar, falar) conta como uma atividade do dia.
+ * Cada resposta (cartão, quiz, exercício, ditado, montar, falar, conversa) conta como uma atividade do dia.
  * Fica salvo só o total de cada dia: { "20454": 12, … }, em que a chave é o número do dia.
  */
 window.Atividade = (function () {
@@ -67,7 +67,7 @@ window.Atividade = (function () {
       <div>
         <h3>🎯 Meta de hoje: ${feitas} de ${meta}</h3>
         <p class="suave">${
-          feitas >= meta ? 'Meta cumprida! 🎉' : 'Cada resposta conta: cartões, quiz, exercícios, ditado, montar e falar.'
+          feitas >= meta ? 'Meta cumprida! 🎉' : 'Cada resposta conta: cartões, quiz, exercícios, ditado, falar, conversa…'
         } ${seguidos ? `<strong>🔥 ${seguidos} ${seguidos === 1 ? 'dia' : 'dias seguidos'} de estudo.</strong>` : ''}</p>
       </div>
       <ol class="semana" aria-label="Últimos 7 dias">${semana}</ol>
@@ -76,6 +76,7 @@ window.Atividade = (function () {
         <a class="botao secundario" href="${CURSO.raiz}/montar">🧩 Montar a frase</a>
         <a class="botao secundario" href="${CURSO.raiz}/falar">🎤 Falar</a>
         <a class="botao secundario" href="${CURSO.raiz}/ditado">🎧 Ditado</a>
+        <a class="botao secundario" href="${CURSO.raiz}/conversa">🎭 Conversa</a>
       </div>
     </section>`;
   }
